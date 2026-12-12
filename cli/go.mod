@@ -1,6 +1,6 @@
 module github.com/bcm-works/site/cli/v2
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/fatih/color v1.19.0 // direct
@@ -10,5 +10,5 @@ require (
 require (
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 )

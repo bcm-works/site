@@ -1,4 +1,4 @@
-deno 2.9.8
-golang 1.27.4
-shellcheck 0.7.0
+deno 2.9.9
+golang 1.27.5
+shellcheck 0.12.0
 
