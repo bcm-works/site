@@ -2,7 +2,6 @@
   "recommendations": [
     "denoland.vscode-deno",
     "editorconfig.editorconfig",
-    "golang.go",
     "vue.volar",
     "raunofreiberg.vesper"
   ]
