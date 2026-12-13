@@ -48,7 +48,7 @@ export function PageFrame({ data, children }: PageFrameProps) {
         <meta name="handheldfriendly" content="true" />
         <meta name="mobileoptimized" content="480" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content={data.theme ?? "#23C5B0"} />
+        <meta name="theme-color" content={data.theme ?? "#115F55"} />
         <meta name="author" content={author} />
         <meta name="description" content={description} />
         {date && <meta property="article:published_time" content={date} />}
