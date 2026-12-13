@@ -58,6 +58,7 @@ header {
   align-items: center;
   padding: 32px max(32px, calc((100% - var(--content-max-width)) / 2 + 32px));
   background-color: var(--header-bg-colour);
+  color: var(--header-fg-colour);
 }
 
 header aside,

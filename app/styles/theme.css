@@ -13,7 +13,8 @@
   --content-min-height: 400px;
   --radius-small: 6px;
   --space-section: 48px;
-  --header-bg-colour: var(--colour-highlight-three);
+  --header-bg-colour: var(--colour-tertiary);
+  --header-fg-colour: var(--colour-highlight-alt);
 
   /* COLOUR SCHEME */
 
@@ -24,9 +25,10 @@
   --colour-gray-darker: #101010;
   --colour-white: #FFFFFF;
   --colour-highlight: #23C5B0;
-  --colour-highlight-alt: #FFC799;
-  --colour-highlight-two: #1C1B31;
-  --colour-highlight-three: #1B2C43;
+  --colour-highlight-alt: #A6E8DF;
+  --colour-highlight-orange: #FFC799;
+  --colour-highlight-purple: #1C1B31;
+  --colour-highlight-blue: #1B2C43;
   --colour-background: var(--colour-black);
   --colour-foreground: var(--colour-white);
   --colour-secondary: #0A675B;
@@ -42,7 +44,7 @@
   /* TEXT SELECTION */
 
   --selection-colour-fg: var(--colour-white);
-  --selection-colour-bg: var(--colour-highlight-three);
+  --selection-colour-bg: var(--colour-tertiary);
 
   /* LINKS */
 
@@ -56,12 +58,12 @@
   --colour-code-background: var(--colour-gray-darker);
   --colour-code-comment: var(--colour-gray);
   --colour-code-keyword: var(--colour-gray);
-  --colour-code-number: var(--colour-highlight-alt);
-  --colour-code-variable: var(--colour-highlight-alt);
+  --colour-code-number: var(--colour-highlight-orange);
+  --colour-code-variable: var(--colour-highlight-orange);
   --colour-code-string: var(--colour-highlight);
-  --colour-code-selector: var(--colour-highlight-alt);
-  --colour-code-title: var(--colour-highlight-alt);
-  --colour-code-name: var(--colour-highlight-alt);
+  --colour-code-selector: var(--colour-highlight-orange);
+  --colour-code-title: var(--colour-highlight-orange);
+  --colour-code-name: var(--colour-highlight-orange);
   --colour-code-attribute: var(--color-white);
 
   /* FONTS */

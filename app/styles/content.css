@@ -12,7 +12,7 @@ header .site-link {
 }
 
 .site-name {
-  color: var(--colour-foreground);
+  color: var(--header-fg-colour);
   margin: 0;
 }
 
@@ -27,7 +27,7 @@ ul.posts-list {
   list-style: none;
 }
 
-ul.posts-list > li {
+ul.posts-list>li {
   flex: stretch;
   box-sizing: border-box;
   margin: 0;

@@ -37,7 +37,7 @@ nav li a .label {
 
 nav a,
 nav a:visited {
-  color: var(--colour-muted);
+  color: var(--header-fg-colour);
   text-decoration: var(--link-decoration-nav);
 }
 
@@ -50,7 +50,7 @@ nav a:focus .icon {
 }
 
 nav li .icon {
-  color: var(--colour-muted);
+  color: var(--header-fg-colour);
 }
 
 nav li.active a,
