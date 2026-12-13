@@ -4,7 +4,7 @@
   "minimumDependencyAge": 14,
   "lock": true,
   "imports": {
-    "$tools/": "./tools/",
+    "$tools/": "./app/tools/",
     "$app/": "./app/",
     "@std/assert": "jsr:@std/assert@^1.0.19",
     "@std/datetime": "jsr:@std/datetime@^0.225.7",
@@ -25,11 +25,11 @@
   "tasks": {
     "setup": {
       "description": "Run the setup script.",
-      "command": "deno run --allow-all ./tools/setup.ts"
+      "command": "deno run --allow-all ./app/tools/setup.ts"
     },
     "build": {
       "description": "Run the site build process.",
-      "command": "deno run --allow-all ./tools/build.ts"
+      "command": "deno run --allow-all ./app/tools/build.ts"
     },
     "install": {
       "description": "Install dependencies.",
@@ -41,7 +41,7 @@
     },
     "start": {
       "description": "Start the web server after installing and building.",
-      "command": "deno run --allow-all ./tools/start.ts"
+      "command": "deno run --allow-all ./app/tools/start.ts"
     },
     "serve": {
       "description": "Serve the built static frontend locally.",
@@ -61,7 +61,7 @@
     },
     "build-post-meta": {
       "description": "Run the post meta script.",
-      "command": "deno run --allow-all ./tools/post-meta.ts"
+      "command": "deno run --allow-all ./app/tools/post-meta.ts"
     },
     "ai": {
       "description": "Run OpenCode using project specific config.",
