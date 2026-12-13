@@ -14,7 +14,6 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 - [app/styles/theme.css](app/styles/theme.css) - Frontend design colour scheme and theme setup.
 - [app/manifest.json](app/manifest.json) - Frontend Progressive Web App configuration.
 - [content](content/) - Website page content in [Markdown](https://daringfireball.net/projects/markdown/syntax) files.
-- [cli](cli/) - Project helper tool written in [Go](https://go.dev/).
 - [docs](docs/) - Documentation and contextual information.
 - [docs/adrs](docs/adrs/) - Architecture decision records in [Markdown](https://daringfireball.net/projects/markdown/syntax) files.
 - [docs/AI-USE.md](docs/AI-USE.md) - Policy for use of AI Code Generation tools.
@@ -29,7 +28,6 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/) - Infrastructure host.
 - [Cloudflare Web Analytics](https://www.cloudflare.com/en-au/web-analytics/) - Website visitor statistics.
 - [GitHub Actions](https://github.com/features/actions) - Deployment workflow.
-- [Go](https://go.dev/) - Tasks CLI.
 - [Deno](https://deno.land/) and [TypeScript](https://www.typescriptlang.org/) - Build tooling, frontend, and unit tests.
 - [Lume](https://lume.land/) - Builds the frontend and content into static HTML files.
 - [Vue](https://vuejs.org/) - Interactive frontend components.
@@ -48,18 +46,16 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 
 ## Commands
 
-A `task` binary is included to make it easier to run local dev tasks. The Go source code for this is in [cli](cli/). To rebuild the `task` binary, run `deno task cli:build`.
-
 Run the `setup` task to install local development tools:
 
 ```bash
-./task setup
+deno task setup
 ```
 
 To list all of the available tasks:
 
 ```bash
-./task list
+deno task
 ```
 
 ## Infrastructure and Deployment

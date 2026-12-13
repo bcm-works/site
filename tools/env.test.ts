@@ -174,6 +174,23 @@ Deno.test("COMMON env file loading", async (test) => {
   const tempEnvFile = await Deno.makeTempFile({ prefix: "env_test_", suffix: ".env" });
 
   await test.step({
+    name: "reports when the env file is loaded",
+    fn: async () => {
+      await Deno.writeTextFile(tempEnvFile, "TEST_FILE_VAR=from_file\n");
+      const site = new Env(tempEnvFile);
+      assertEquals(site.hasFile(), true);
+    }
+  });
+
+  await test.step({
+    name: "reports when the env file is not found",
+    fn: () => {
+      const site = new Env(NO_ENV_FILE);
+      assertEquals(site.hasFile(), false);
+    }
+  });
+
+  await test.step({
     name: "loads value from env file",
     fn: async () => {
       await Deno.writeTextFile(tempEnvFile, "TEST_FILE_VAR=from_file\n");
@@ -219,6 +236,28 @@ Deno.test("COMMON env file loading", async (test) => {
   await Deno.remove(tempEnvFile);
 });
 
+Deno.test("COMMON env getSiteEnv", async (test) => {
+  await test.step({
+    name: "returns SITE_ENV when set",
+    fn: async () => {
+      await withEnv({ SITE_ENV: "production" }, () => {
+        const site = new Env(NO_ENV_FILE);
+        assertEquals(site.getSiteEnv(), "production");
+      });
+    }
+  });
+
+  await test.step({
+    name: "returns 'other' when SITE_ENV is not set",
+    fn: async () => {
+      await withEnv({ SITE_ENV: undefined }, () => {
+        const site = new Env(NO_ENV_FILE);
+        assertEquals(site.getSiteEnv(), "other");
+      });
+    }
+  });
+});
+
 Deno.test("COMMON env has", async (test) => {
   await test.step({
     name: "returns true when env var is set",
@@ -258,6 +297,28 @@ Deno.test("COMMON env getBuildDir", async (test) => {
       await withEnv({ SITE_BUILD_DIR: "dist" }, () => {
         const site = new Env(NO_ENV_FILE);
         assertEquals(site.getBuildDir(), "dist");
+      });
+    }
+  });
+});
+
+Deno.test("COMMON env getPublicDir", async (test) => {
+  await test.step({
+    name: "returns default 'public' when SITE_PUBLIC_DIR is not set",
+    fn: async () => {
+      await withEnv({ SITE_PUBLIC_DIR: undefined }, () => {
+        const site = new Env(NO_ENV_FILE);
+        assertEquals(site.getPublicDir(), "public");
+      });
+    }
+  });
+
+  await test.step({
+    name: "returns SITE_PUBLIC_DIR when set",
+    fn: async () => {
+      await withEnv({ SITE_PUBLIC_DIR: "static" }, () => {
+        const site = new Env(NO_ENV_FILE);
+        assertEquals(site.getPublicDir(), "static");
       });
     }
   });

@@ -4,7 +4,7 @@ node_modules
 **/node_modules
 cache
 temp
-cli/temp/
+**/temp
 
 build/
 public/

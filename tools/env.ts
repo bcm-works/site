@@ -3,14 +3,21 @@ import { parse as envParse } from "@std/dotenv";
 export class Env {
   private env: Record<string, string> = {};
   private envFileDefault: string = "./.env";
+  private envFileExists: boolean = false;
 
   constructor(envFile: string = this.envFileDefault) {
     // Attempt to load the env file, or fallback to using system env vars
     try {
-      this.env = envParse(Deno.readTextFileSync(envFile));
+      const envFileContent = Deno.readTextFileSync(envFile);
+      this.env = envParse(envFileContent);
+      this.envFileExists = true;
     } catch (_error: unknown) {
       this.env = Deno.env.toObject();
     }
+  }
+
+  public hasFile(): boolean {
+    return this.envFileExists;
   }
 
   public get(varName: string, defaultValue?: string): string {

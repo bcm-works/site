@@ -1,7 +1,3 @@
-# Treat Go files as binaries, ignoring default Git line-ending changes
-
-*.go -text diff=golang
-
 # GitHub repo linguist configuration
 
 .github/** -linguist-detectable
@@ -13,7 +9,6 @@
 
 deno.lock linguist-generated
 **/deno.lock linguist-generated
-**/go.sum linguist-generated
 content/** linguist-documentation
 docs/** linguist-documentation
 

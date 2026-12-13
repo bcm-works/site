@@ -18,11 +18,6 @@
 - Stick to standard Deno built-in features as much as possible, and if a third-party dependency is required, use the required JSR package(s) and add them to the `imports` list in `deno.jsonc`.
 - If a Node package is required, add it to the `imports` list in `deno.jsonc` with the value containing the standard `node:` prefix.
 
-### Go files - `*.go` and `go.mod`
-
-- Stick to the Go version specified in the relevant `go.mod` file
-- Test all code changes by adding the `GOCACHE=/tmp/gocache ` prefix to all `go test` commands
-
 ## Technical Reference
 
 Fetch information from the following websites to clarify suggested changes:
@@ -32,6 +27,5 @@ Fetch information from the following websites to clarify suggested changes:
 - Deno packages (JSR): https://jsr.io/
 - Node packages (NPM): https://www.npmjs.com/
 - Vue documentation: https://vuejs.org/api/
-- Go documentation: https://go.dev/doc/
 - GitHub public code: https://raw.githubusercontent.com/
 - GitHub documentation: https://docs.github.com/
