@@ -5,7 +5,7 @@ Deno.test("POST META adds descriptions to post files", async () => {
   const directory = await Deno.makeTempDir({ prefix: "post-meta-test-" });
   const postsDirectory = `${directory}/content/posts`;
   const scriptPath = fromFileUrl(new URL("./post-meta.ts", import.meta.url));
-  const configPath = fromFileUrl(new URL("../deno.jsonc", import.meta.url));
+  const configPath = fromFileUrl(new URL("../../deno.jsonc", import.meta.url));
 
   try {
     await Deno.mkdir(postsDirectory, { recursive: true });

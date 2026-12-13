@@ -49,7 +49,7 @@
     },
     "test": {
       "description": "Run tests.",
-      "command": "deno test --allow-all --clean --coverage=.coverage --coverage-threshold=85 app tools"
+      "command": "deno test --allow-all --clean --coverage=.coverage --coverage-threshold=85 app"
     },
     "lume": {
       "description": "Run the Lume site build process.",
