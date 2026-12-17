@@ -12,9 +12,16 @@
     "date-fns": "npm:date-fns@^4.4.0",
     "chalk": "npm:chalk@^6.0.1",
     "highlight": "npm:highlight.js@^11.12.0",
-    "is_json/": "https://deno.land/x/is_json@v1.0.2/",
-    "lume/": "https://cdn.jsdelivr.net/gh/lumeland/lume@3.3.1/",
-    "lume/jsx-runtime": "https://cdn.jsdelivr.net/gh/oscarotero/ssx@0.1.15/jsx-runtime.ts",
+    "lume": "npm:@lumeland/lume@^4.0.3",
+    "lume/plugin-feed": "npm:@lumeland/plugin-feed@^1.0.0",
+    "lume/plugin-code-highlight": "npm:@lumeland/plugin-code-highlight@^1.0.0",
+    "lume/plugin-date": "npm:@lumeland/plugin-date@^1.0.0",
+    "lume/plugin-reading-info": "npm:@lumeland/plugin-reading-info@^1.0.0",
+    "lume/plugin-redirects": "npm:@lumeland/plugin-redirects@^1.0.0",
+    "lume/plugin-sitemap": "npm:@lumeland/plugin-sitemap@^1.0.0",
+    "lume/plugin-jsx": "npm:@lumeland/plugin-jsx@^1.0.0",
+    "@lumeland/ssx": "npm:@lumeland/ssx@^0.1.16",
+    "lightningcss": "npm:lightningcss-cli@1.33.0",
     "wrangler": "npm:wrangler@^4.175.0"
   },
   "tasks": {
@@ -46,10 +53,6 @@
       "description": "Run tests.",
       "command": "deno test --allow-all --clean --coverage=.coverage --coverage-threshold=85 app"
     },
-    "lume": {
-      "description": "Run the Lume site build process.",
-      "command": "TZ=Australia/Sydney LUME_LOGS=error deno run --allow-all lume/cli.ts --config=app/lume.config.ts"
-    },
     "check": {
       "description": "Run Deno code linting and formatting tools.",
       "command": "deno lint && deno fmt"
@@ -71,11 +74,10 @@
     ]
   },
   "compilerOptions": {
-    "types": [
-      "lume/types.ts"
-    ],
+    "moduleResolution": "NodeNext",
+    "module": "NodeNext",
     "jsx": "react-jsx",
-    "jsxImportSource": "lume",
+    "jsxImportSource": "@lumeland/ssx",
     "allowUnreachableCode": false,
     "noImplicitAny": true,
     "noUnusedLocals": true,
@@ -87,8 +89,8 @@
   "fmt": {
     "include": [
       ".opencode/",
-      "tools/",
       "app/",
+      "_config.ts",
       "deno.jsonc"
     ],
     "lineWidth": 120,
@@ -104,8 +106,8 @@
   "lint": {
     "include": [
       ".opencode/",
-      "tools/",
       "app/",
+      "_config.ts",
       "deno.jsonc"
     ],
     "plugins": [
@@ -115,6 +117,7 @@
   "allowScripts": {
     "allow": [
       "npm:esbuild@0.28.2",
+      "npm:lightningcss-cli@1.33.0",
       "npm:workerd@1.20261210.1"
     ],
     "deny": [

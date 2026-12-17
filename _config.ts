@@ -1,15 +1,14 @@
 // Lume Configuration - https://lume.land/docs/configuration/config-file/
 
 import { Env as bcmEnv } from "$tools/env.ts";
-import lume from "lume/mod.ts";
-import date from "lume/plugins/date.ts";
-import feed from "lume/plugins/feed.ts";
-import redirects from "lume/plugins/redirects.ts";
-import sitemap from "lume/plugins/sitemap.ts";
-import minifyHTML from "lume/plugins/minify_html.ts";
-import readingInfo from "lume/plugins/reading_info.ts";
-import codeHighlight from "lume/plugins/code_highlight.ts";
-import jsx from "lume/plugins/jsx.ts";
+import lume from "lume";
+import date from "lume/plugin-date";
+import feed from "lume/plugin-feed";
+import redirects from "lume/plugin-redirects";
+import sitemap from "lume/plugin-sitemap";
+import readingInfo from "lume/plugin-reading-info";
+import codeHighlight from "lume/plugin-code-highlight";
+import jsx from "lume/plugin-jsx";
 import langJavaScript from "highlight/lib/languages/javascript";
 import langBash from "highlight/lib/languages/bash";
 import langPhp from "highlight/lib/languages/php";
@@ -104,13 +103,6 @@ site.use(feed({
   }
 }));
 
-// --- Minify generated HTML files
-
-site.use(minifyHTML({
-  // @ts-ignore: this is a valid option
-  keep_closing_tags: true
-}));
-
 // --- Generate sitemap.xml
 
 site.use(sitemap());
@@ -119,4 +111,5 @@ site.use(sitemap());
 
 site.use(readingInfo());
 site.use(jsx());
+
 export default site;

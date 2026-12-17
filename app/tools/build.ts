@@ -38,9 +38,9 @@ cmd(`cp -r content/tags "${buildDir}/tags"`);
 
 logInfo("Building the front-end using Lume");
 
-cmdShow(`TZ="${timezone}" \
-  LUME_LOGS=error \
-  deno --quiet task lume \
+cmdShow(`TZ="${timezone}" LUME_LOGS=error \
+  deno run --allow-all lume build -- \
+    --config=app/lume.config.ts \
     --src=${buildDir} \
     --dest=${publicDir} \
     --location=${url}`);
@@ -59,11 +59,12 @@ cmd(`cat "${cssDir}/reset.css" \
   > "${buildDir}/bcm.css"`);
 
 cmdShow(
-  `deno --quiet x --yes --no-check npm:lightningcss-cli@1.32.0 \
-  --minify \
-  --bundle \
-  --targets ">= 0.25%" "${buildDir}/bcm.css" \
-  --output-file "${publicDir}/css/bcm.min.css"`
+  `deno run --allow-all lightningcss \
+    --minify \
+    --bundle \
+    --targets ">= 0.25%" \
+    "${buildDir}/bcm.css" \
+    --output-file "${publicDir}/css/bcm.min.css"`
 );
 
 logInfo("Copying static files to the public directory");
@@ -76,8 +77,8 @@ cmd(`cp "app/manifest.json" "${publicDir}/manifest.json"`);
 cmd(`cp "content/health.txt" "${publicDir}/health"`);
 cmd(`cp "content/robots.txt" "${publicDir}/robots.txt"`);
 
-logWarn("Deleting the build directory");
+// logWarn("Deleting the build directory");
 
-cmd(`rm -rf "${buildDir}"`);
+// cmd(`rm -rf "${buildDir}"`);
 
 logSuccess("Build complete");
