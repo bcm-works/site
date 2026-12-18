@@ -22,6 +22,8 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 - [.editorconfig](.editorconfig) - Sets code style rules for supported editors via [EditorConfig](https://editorconfig.org).
 - [.nvmrc](.nvmrc) - Defines the required Node version for [NVM](https://github.com/nvm-sh/nvm).
 - [package.json](package.json) - Project dependencies and scripts.
+- [tsconfig.json](tsconfig.json) - [TypeScript](https://www.typescriptlang.org/) configuration.
+- [wrangler.json](wrangler.json) - [Cloudflare CLI](https://developers.cloudflare.com/workers/wrangler/) configuration.
 
 ## Tech Stack
 
@@ -46,15 +48,25 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 
 ## Commands
 
-Run the `setup` task to install local development tools:
+First install [NVM](https://github.com/nvm-sh/nvm).
+
+Then change to the required Node and NPM versions:
 
 ```bash
+nvm install-latest-npm
 nvm install
 nvm use
+```
+
+Run the initial setup script:
+
+```bash
 npm run setup
 ```
 
-To list all of the available tasks:
+Then the other scripts are ready to use.
+
+To list all of the available scripts:
 
 ```bash
 npm run

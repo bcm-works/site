@@ -9,10 +9,6 @@ if (!cmdExists("node") || !cmdExists("npm")) {
   process.exit(1);
 }
 
-logInfo("Configuring Node.js");
-cmdShow("nvm install");
-cmdShow("nvm use");
-
 logInfo("Initialising ENV file");
 if (!env.hasFile()) {
   const { copyFile } = await import("node:fs/promises");
