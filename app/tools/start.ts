@@ -1,16 +1,14 @@
-// deno-coverage-ignore-file
-
-import { cmdShow } from "$tools/cmd.ts";
-import { Env } from "$tools/env.ts";
-import { logInfo, logSuccess } from "$tools/log.ts";
+import { cmdShow } from "#tools/cmd.ts";
+import { Env } from "#tools/env.ts";
+import { logInfo, logSuccess } from "#tools/log.ts";
 
 const env = new Env();
 
 logInfo("Installing dependencies");
-cmdShow("asdf exec deno task install");
+cmdShow("npm ci");
 
 logInfo("Building the site");
-cmdShow("asdf exec deno task build");
+cmdShow("npm run build");
 
 logSuccess(`Server starting at ${env.getUrl()}`);
-cmdShow("asdf exec deno task serve");
+cmdShow("npm run serve");

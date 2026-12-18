@@ -7,8 +7,6 @@
 .* -linguist-detectable
 .*.* -linguist-detectable
 
-deno.lock linguist-generated
-**/deno.lock linguist-generated
 content/** linguist-documentation
 docs/** linguist-documentation
 

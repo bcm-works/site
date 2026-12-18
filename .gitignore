@@ -21,7 +21,9 @@ _site/
 *.log
 .logs/*
 .coverage/
+coverage/
 coverage.*
+tmp/
 
 # AI tools
 

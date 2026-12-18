@@ -1,45 +1,47 @@
-import { assertEquals } from "@std/assert";
-import { fromFileUrl } from "@std/path";
+import assert from "node:assert/strict";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
 
-Deno.test("POST META adds descriptions to post files", async () => {
-  const directory = await Deno.makeTempDir({ prefix: "post-meta-test-" });
-  const postsDirectory = `${directory}/content/posts`;
-  const scriptPath = fromFileUrl(new URL("./post-meta.ts", import.meta.url));
-  const configPath = fromFileUrl(new URL("../../deno.jsonc", import.meta.url));
+test("POST META adds descriptions to post files", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "post-meta-test-"));
+  const postsDirectory = join(directory, "content/posts");
+  const scriptPath = fileURLToPath(new URL("./post-meta.ts", import.meta.url));
 
   try {
-    await Deno.mkdir(postsDirectory, { recursive: true });
-    await Deno.writeTextFile(
-      `${postsDirectory}/post.md`,
-      "---\ntitle: Example\n---\nFirst sentence. Second sentence."
-    );
-    await Deno.writeTextFile(
-      `${postsDirectory}/existing.md`,
+    await mkdir(postsDirectory, { recursive: true });
+    await writeFile(join(postsDirectory, "post.md"), "---\ntitle: Example\n---\nFirst sentence. Second sentence.");
+    await writeFile(
+      join(postsDirectory, "existing.md"),
       "---\ndescription: Existing description.\n---\nFirst sentence."
     );
-    await Deno.writeTextFile(`${postsDirectory}/index.md`, "---\ntitle: Index\n---\nIndex content.");
-    await Deno.writeTextFile(`${postsDirectory}/notes.txt`, "Not a post.");
+    await writeFile(join(postsDirectory, "index.md"), "---\ntitle: Index\n---\nIndex content.");
+    await writeFile(join(postsDirectory, "notes.txt"), "Not a post.");
 
-    const command = new Deno.Command(Deno.execPath(), {
-      args: ["run", "--allow-read", "--allow-write", "--allow-env", `--config=${configPath}`, scriptPath],
-      cwd: directory,
-      stdout: "piped",
-      stderr: "piped"
+    const output = await new Promise<number>((resolve, reject) => {
+      const child = spawn(join(process.cwd(), "node_modules/.bin/tsx"), [scriptPath], {
+        cwd: directory,
+        stdio: "ignore"
+      });
+      child.on("error", reject);
+      child.on("close", (code) => resolve(code ?? 1));
     });
-    const output = await command.output();
 
-    assertEquals(output.code, 0);
-    assertEquals(
-      await Deno.readTextFile(`${postsDirectory}/post.md`),
+    assert.equal(output, 0);
+    assert.equal(
+      await readFile(join(postsDirectory, "post.md"), "utf8"),
       '---\ndescription: "First sentence. Second sentence."\ntitle: Example\n---\nFirst sentence. Second sentence.'
     );
-    assertEquals(
-      await Deno.readTextFile(`${postsDirectory}/existing.md`),
+    assert.equal(
+      await readFile(join(postsDirectory, "existing.md"), "utf8"),
       "---\ndescription: Existing description.\n---\nFirst sentence."
     );
-    assertEquals(await Deno.readTextFile(`${postsDirectory}/index.md`), "---\ntitle: Index\n---\nIndex content.");
-    assertEquals(await Deno.readTextFile(`${postsDirectory}/notes.txt`), "Not a post.");
+    assert.equal(await readFile(join(postsDirectory, "index.md"), "utf8"), "---\ntitle: Index\n---\nIndex content.");
+    assert.equal(await readFile(join(postsDirectory, "notes.txt"), "utf8"), "Not a post.");
   } finally {
-    await Deno.remove(directory, { recursive: true });
+    await rm(directory, { recursive: true, force: true });
   }
 });

@@ -1,6 +1,5 @@
 {
   "recommendations": [
-    "denoland.vscode-deno",
     "editorconfig.editorconfig",
     "vue.volar",
     "raunofreiberg.vesper"

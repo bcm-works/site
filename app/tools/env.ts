@@ -1,4 +1,5 @@
-import { parse as envParse } from "@std/dotenv";
+import { readFileSync } from "node:fs";
+import { parse as envParse } from "dotenv";
 
 export class Env {
   private env: Record<string, string> = {};
@@ -8,11 +9,11 @@ export class Env {
   constructor(envFile: string = this.envFileDefault) {
     // Attempt to load the env file, or fallback to using system env vars
     try {
-      const envFileContent = Deno.readTextFileSync(envFile);
+      const envFileContent = readFileSync(envFile, "utf8");
       this.env = envParse(envFileContent);
       this.envFileExists = true;
     } catch (_error: unknown) {
-      this.env = Deno.env.toObject();
+      this.env = { ...process.env } as Record<string, string>;
     }
   }
 

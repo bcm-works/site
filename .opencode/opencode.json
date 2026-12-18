@@ -36,11 +36,11 @@
         ".go"
       ]
     },
-    "deno-check": {
+    "node-typecheck": {
       "command": [
-        "deno",
-        "task",
-        "check"
+        "npm",
+        "run",
+        "typecheck"
       ],
       "extensions": [
         ".js",
@@ -343,7 +343,7 @@
     },
     {
       "action": "shell",
-      "resource": "deno task *",
+        "resource": "npm run *",
       "effect": "allow"
     },
     {

@@ -1,7 +1,4 @@
 {
-  "deno.enable": true,
-  "deno.lint": true,
-  "editor.defaultFormatter": "denoland.vscode-deno",
   "editor.autoClosingBrackets": "never",
   "editor.autoClosingQuotes": "never",
   "editor.codeActionsOnSave": {
@@ -79,7 +76,6 @@
     "editor.wordWrap": "on"
   },
   "json.schemaDownload.trustedDomains": {
-    "https://deno.land": true,
     "https://developer.microsoft.com/json-schemas/": true,
     "https://json-schema.org/": true,
     "https://json.schemastore.org/": true,
@@ -91,10 +87,15 @@
   "json.schemas": [
     {
       "fileMatch": [
-        "deno.json",
-        "deno.jsonc"
+        "tsconfig.json"
       ],
-      "url": "https://raw.githubusercontent.com/denoland/deno/refs/heads/main/cli/schemas/config-file.v1.json"
+      "url": "https://json.schemastore.org/tsconfig.json"
+    },
+    {
+      "fileMatch": [
+        "package.json"
+      ],
+      "url": "https://www.schemastore.org/package.json"
     }
   ]
 }

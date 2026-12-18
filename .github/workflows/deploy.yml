@@ -1,7 +1,7 @@
 #
 # GitHub Actions Workflow: Deploy
 #   - Builds the static site
-#   - Runs Deno tests
+#   - Runs Node.js tests
 #   - Deploys the public directory to Cloudflare
 #
 
@@ -40,19 +40,20 @@ jobs:
           fetch-depth: 1
           show-progress: false
 
-      - name: Deno Setup
-        uses: denoland/setup-deno@v2
+      - name: Node.js Setup
+        uses: actions/setup-node@v7
         with:
-          deno-version-file: .tool-versions
+          node-version-file: .nvmrc
+          cache: npm
 
-      - name: Run Deno Install
-        run: deno task install
+      - name: Install Node.js dependencies
+        run: npm ci
 
-      - name: Run Deno Build
-        run: deno task build
+      - name: Run type checks
+        run: npm run typecheck
 
-      - name: Run Deno Tests
-        run: deno task test
+      - name: Run tests
+        run: npm test
 
       - name: Build Site
         env:
@@ -64,7 +65,7 @@ jobs:
           SITE_FEED_DESC: ${{ secrets.SITE_FEED_DESC }}
           SITE_FEED_DEFAULT_TITLE: ${{ secrets.SITE_FEED_DEFAULT_TITLE }}
           CLOUDFLARE_ANALTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALTICS_TOKEN }}
-        run: deno task build
+        run: npm run build
 
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v4

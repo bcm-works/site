@@ -2,7 +2,7 @@
 #
 #
 # Run the OpenCode CLI tool using project specific config
-#   - Can also be run from the repo root: deno task ai
+#   - Can also be run from the repo root: npm run ai
 #
 #
 

@@ -1,31 +1,17 @@
-import { assertEquals } from "@std/assert";
-import { logDebug, logError, logHighlight, logInfo, logSuccess, logWarn } from "$tools/log.ts";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { logDebug, logError, logHighlight, logInfo, logSuccess, logWarn } from "#tools/log.ts";
 
-Deno.test("COMMON log", async (test) => {
-  const fns: Array<[string, (msg: string) => void]> = [
-    ["logHighlight", logHighlight],
-    ["logInfo", logInfo],
-    ["logSuccess", logSuccess],
-    ["logWarn", logWarn],
-    ["logError", logError],
-    ["logDebug", logDebug]
-  ];
+test("COMMON log functions show a message", () => {
+  const fns = [logHighlight, logInfo, logSuccess, logWarn, logError, logDebug];
+  const original = console.log;
+  const captured: unknown[][] = [];
+  console.log = (...args: unknown[]) => captured.push(args);
 
-  for (const [name, fn] of fns) {
-    await test.step({
-      name: `${name} shows a message`,
-      fn: () => {
-        const original = console.log;
-        const captured: unknown[] = [];
-        console.log = (...args) => captured.push(args);
-
-        try {
-          fn("test message");
-          assertEquals(captured.length, 1);
-        } finally {
-          console.log = original;
-        }
-      }
-    });
+  try {
+    for (const fn of fns) fn("test message");
+    assert.equal(captured.length, fns.length);
+  } finally {
+    console.log = original;
   }
 });

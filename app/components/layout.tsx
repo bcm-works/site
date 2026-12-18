@@ -1,6 +1,9 @@
-import type { SitePageData as SitePageDataBase } from "$app/types.ts";
-import { Stats } from "$app/components/stats.tsx";
-import { Nav } from "$app/components/nav.tsx";
+/** @jsx jsx */
+/** @jsxFrag Fragment */
+import { jsx, Fragment } from "@lumeland/ssx/jsx-runtime";
+import type { SitePageData as SitePageDataBase } from "#app/types.ts";
+import { Stats } from "#app/components/stats.tsx";
+import { Nav } from "#app/components/nav.tsx";
 
 interface PageFrameProps {
   data: SitePageData;

@@ -14,17 +14,15 @@
 
 ### TypeScript files - `*.ts` and `*.tsx`
 
-- Always check Deno code changes using the custom `deno task check` command, which includes Deno lint, check and fmt.
-- Stick to standard Deno built-in features as much as possible, and if a third-party dependency is required, use the required JSR package(s) and add them to the `imports` list in `deno.jsonc`.
-- If a Node package is required, add it to the `imports` list in `deno.jsonc` with the value containing the standard `node:` prefix.
+- Check TypeScript changes using `npm run check`, which includes type checking and formatting validation.
+- Use Node.js built-ins where practical and add third-party dependencies to `package.json`.
 
 ## Technical Reference
 
 Fetch information from the following websites to clarify suggested changes:
 
-- Deno documentation: https://docs.deno.com/
-- Deno Lume documentation: https://lume.land/docs/
-- Deno packages (JSR): https://jsr.io/
+- Lume documentation: https://lume.land/docs/
+- Node.js documentation: https://nodejs.org/docs/latest/api/
 - Node packages (NPM): https://www.npmjs.com/
 - Vue documentation: https://vuejs.org/api/
 - GitHub public code: https://raw.githubusercontent.com/

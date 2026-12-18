@@ -1,27 +1,25 @@
-// deno-coverage-ignore-file
-
-import { cmdExists, cmdShow } from "$tools/cmd.ts";
-import { Env } from "$tools/env.ts";
-import { logError, logInfo, logSuccess } from "$tools/log.ts";
+import { cmdExists, cmdShow } from "#tools/cmd.ts";
+import { Env } from "#tools/env.ts";
+import { logError, logInfo, logSuccess } from "#tools/log.ts";
 
 const env = new Env();
 
-if (!cmdExists("asdf")) {
-  logError("Please install ASDF first - https://asdf-vm.com/");
-  Deno.exit(1);
+if (!cmdExists("node") || !cmdExists("npm")) {
+  logError("Please install nvm and Node.js 26 - https://github.com/nvm-sh/nvm");
+  process.exit(1);
 }
 
-logInfo("Configuring ASDF");
-
-cmdShow("asdf plugin add deno https://github.com/asdf-community/asdf-deno.git");
-cmdShow("asdf install");
+logInfo("Configuring Node.js");
+cmdShow("nvm install");
+cmdShow("nvm use");
 
 logInfo("Initialising ENV file");
 if (!env.hasFile()) {
-  await Deno.copyFile(".env.example", ".env");
+  const { copyFile } = await import("node:fs/promises");
+  await copyFile(".env.example", ".env");
 }
 
-logInfo("Installing Deno dependencies");
-cmdShow("asdf exec deno task install");
+logInfo("Installing Node.js dependencies");
+cmdShow("npm run install-clean");
 
 logSuccess("Setup completed");
