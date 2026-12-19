@@ -1,3 +1,5 @@
+// TODO: fix the build here, index pages produce empty HTML pages
+
 import { cmd, cmdShow } from "#tools/cmd.ts";
 import { logInfo, logSuccess, logWarn } from "#tools/log.ts";
 import { Env } from "#tools/env.ts";
