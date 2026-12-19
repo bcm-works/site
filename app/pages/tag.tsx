@@ -11,10 +11,13 @@ export default function Tag(data: Lume.Data) {
   const posts = page.search.pages(`${tag} type=post`, "date=desc") as PostData[];
 
   return (
-    <PageFrame data={page}>
-      <ul className="posts-list">
-        {posts.filter((post) => post.url !== "/posts/").map((post) => <PostItem key={post.url} post={post} />)}
-      </ul>
-    </PageFrame>
+    <PageFrame
+      data={page}
+      content={
+        <ul className="posts-list">
+          {posts.filter((post) => post.url !== "/posts/").map((post) => <PostItem key={post.url} post={post} />)}
+        </ul>
+      }
+    />
   );
 }

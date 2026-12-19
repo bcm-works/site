@@ -7,7 +7,8 @@ import { Nav } from "#app/components/nav.tsx";
 
 interface PageFrameProps {
   data: SitePageData;
-  children: unknown;
+  children?: unknown;
+  content?: unknown;
 }
 
 type SitePageData = Lume.Data & SitePageDataBase;
@@ -32,7 +33,7 @@ const speculationRules = JSON.stringify({
   }]
 });
 
-export function PageFrame({ data, children }: PageFrameProps) {
+export function PageFrame({ data, children, content }: PageFrameProps) {
   const author = data.SITE_AUTHOR ?? "";
   const siteUrl = data.SITE_URL ?? "";
   const buildId = data.SITE_BUILD_ID ?? "";
@@ -107,7 +108,7 @@ export function PageFrame({ data, children }: PageFrameProps) {
                 <h1>{author}</h1>
                 <p>{siteUrl}{data.url}</p>
               </div>
-              <div className="content-container">{children}</div>
+              <div className="content-container">{content ?? children ?? ""}</div>
             </article>
           </main>
         </div>
@@ -116,7 +117,3 @@ export function PageFrame({ data, children }: PageFrameProps) {
   );
 }
 
-export default function Page(data: Lume.Data) {
-  const page = data as SitePageData;
-  return <PageFrame data={page}>{page.content ?? ""}</PageFrame>;
-}

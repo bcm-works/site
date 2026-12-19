@@ -8,8 +8,6 @@ export default function Posts(data: Lume.Data) {
   const page = data as Lume.Data & { search: { pages: (...args: string[]) => unknown[] } };
 
   return (
-    <PageFrame data={page}>
-      <PostList data={page} />
-    </PageFrame>
+    <PageFrame data={page} content={<PostList data={page} />} />
   );
 }

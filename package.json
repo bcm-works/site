@@ -9,7 +9,7 @@
     "install-clean": "rm -rf node_modules && npm install",
     "build": "tsx app/tools/build.ts",
     "start": "tsx app/tools/start.ts",
-    "serve": "serve public",
+    "serve": "serve public/ --listen 8000",
     "test": "c8 --check-coverage --lines 85 --functions 85 --branches 85 --statements 85 node --import=tsx --test 'app/**/*.test.ts'",
     "check": "tsc --noEmit --project tsconfig.json",
     "format": "prettier --write app _config.ts",

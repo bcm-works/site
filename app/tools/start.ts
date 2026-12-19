@@ -10,5 +10,4 @@ cmdShow("npm ci");
 logInfo("Building the site");
 cmdShow("npm run build");
 
-logSuccess(`Server starting at ${env.getUrl()}`);
-cmdShow("npm run serve");
+cmdShow(`npm run serve`);

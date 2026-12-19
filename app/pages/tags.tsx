@@ -2,7 +2,6 @@
 /** @jsxFrag Fragment */
 import { jsx, Fragment } from "@lumeland/ssx/jsx-runtime";
 import { PageFrame } from "#app/components/layout.tsx";
-import { TagLink } from "#app/components/content.tsx";
 import type { PostData } from "#app/types.ts";
 
 export default function Tags(data: Lume.Data) {
@@ -11,14 +10,19 @@ export default function Tags(data: Lume.Data) {
   const tags = [...new Set(posts.flatMap((post) => post.tags ?? []))].filter((tag) => tag !== "Post").sort();
 
   return (
-    <PageFrame data={page}>
-      <ul className="tag-list">
-        {tags.map((tag) => (
-          <li>
-            <TagLink tag={tag} />
-          </li>
-        ))}
-      </ul>
-    </PageFrame>
+    <PageFrame
+      data={page}
+      content={
+        <ul
+          className="tag-list"
+          dangerouslySetInnerHTML={{
+            __html: tags.map((tag) =>
+              `<li><a href="/tags/${tag}/" title="View posts tagged with ${tag}" class="link-tag">` +
+              `<span class="icon fa-fw fa-solid fa-tag" aria-hidden="true"></span>${tag}</a></li>`
+            ).join("")
+          }}
+        />
+      }
+    />
   );
 }
