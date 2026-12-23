@@ -1,5 +1,3 @@
-// TODO: fix the build here, index pages produce empty HTML pages
-
 import { cmd, cmdShow } from "#tools/cmd.ts";
 import { logInfo, logSuccess, logWarn } from "#tools/log.ts";
 import { Env } from "#tools/env.ts";
@@ -21,8 +19,6 @@ cmd(`mkdir -p "${buildDir}/_includes/pages"`);
 cmd(`mkdir -p "${buildDir}/_includes/components"`);
 cmd(`cp -r "app/pages/." "${buildDir}/_includes/pages"`);
 cmd(`cp -r "app/components/." "${buildDir}/_includes/components"`);
-cmd(`mkdir -p "${buildDir}/components"`);
-cmd(`cp -r "app/components/." "${buildDir}/components"`);
 
 cmd(`rm -rf "${publicDir}"`);
 cmd(`mkdir -p "${publicDir}"`);
@@ -40,8 +36,7 @@ cmd(`cp -r content/tags "${buildDir}/tags"`);
 
 logInfo("Building the front-end using Lume");
 
-cmdShow(`TZ="${timezone}" LUME_LOGS=error TSX_TSCONFIG_PATH="$(pwd)/tsconfig.json" \
-  lume build \
+cmdShow(`TZ="${timezone}" ./node_modules/.bin/lume build \
     --src ${buildDir} \
     --dest ${publicDir} \
     --location ${url}`);
@@ -78,8 +73,8 @@ cmd(`cp "app/manifest.json" "${publicDir}/manifest.json"`);
 cmd(`cp "content/health.txt" "${publicDir}/health"`);
 cmd(`cp "content/robots.txt" "${publicDir}/robots.txt"`);
 
-// logWarn("Deleting the build directory");
+logWarn("Deleting the build directory");
 
-// cmd(`rm -rf "${buildDir}"`);
+cmd(`rm -rf "${buildDir}"`);
 
 logSuccess("Build complete");
