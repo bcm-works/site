@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 const generatedFiles = [
   "public/index.html",
@@ -11,7 +11,7 @@ const generatedFiles = [
   "public/images/brendan/profile/brendan_750.png",
   "public/images/brendan/profile/brendan_150.webp",
   "public/resume.pdf",
-  "public/robots.txt"
+  "public/robots.txt",
 ];
 
 test("BUILD generates required files", async () => {

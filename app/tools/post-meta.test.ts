@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { test } from "node:test";
+import { test } from "vitest";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 
@@ -14,17 +14,14 @@ test("POSTMETA adds descriptions to post files", async () => {
   try {
     await mkdir(postsDirectory, { recursive: true });
     await writeFile(join(postsDirectory, "post.md"), "---\ntitle: Example\n---\nFirst sentence. Second sentence.");
-    await writeFile(
-      join(postsDirectory, "existing.md"),
-      "---\ndescription: Existing description.\n---\nFirst sentence."
-    );
+    await writeFile(join(postsDirectory, "existing.md"), "---\ndescription: Existing description.\n---\nFirst sentence.");
     await writeFile(join(postsDirectory, "index.md"), "---\ntitle: Index\n---\nIndex content.");
     await writeFile(join(postsDirectory, "notes.txt"), "Not a post.");
 
     const output = await new Promise<number>((resolve, reject) => {
       const child = spawn(join(process.cwd(), "node_modules/.bin/tsx"), [scriptPath], {
         cwd: directory,
-        stdio: "ignore"
+        stdio: "ignore",
       });
       child.on("error", reject);
       child.on("close", (code) => resolve(code ?? 1));
@@ -34,12 +31,12 @@ test("POSTMETA adds descriptions to post files", async () => {
 
     assert.equal(
       await readFile(join(postsDirectory, "post.md"), "utf8"),
-      '---\ndescription: "First sentence. Second sentence."\ntitle: Example\n---\nFirst sentence. Second sentence.'
+      '---\ndescription: "First sentence. Second sentence."\ntitle: Example\n---\nFirst sentence. Second sentence.',
     );
 
     assert.equal(
       await readFile(join(postsDirectory, "existing.md"), "utf8"),
-      "---\ndescription: Existing description.\n---\nFirst sentence."
+      "---\ndescription: Existing description.\n---\nFirst sentence.",
     );
 
     assert.equal(await readFile(join(postsDirectory, "index.md"), "utf8"), "---\ntitle: Index\n---\nIndex content.");

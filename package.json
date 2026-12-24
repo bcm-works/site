@@ -10,7 +10,7 @@
     "build": "tsx app/tools/build.ts",
     "start": "bash app/tools/start.sh",
     "serve": "http-server public --port 8000 -c-1",
-    "test": "c8 --check-coverage --lines 85 --functions 85 --branches 85 --statements 85 node --import=tsx --test 'app/**/*.test.ts'",
+    "test": "vitest run --coverage --coverage.lines=85 --coverage.functions=85 --coverage.branches=85 --coverage.statements=85",
     "check": "tsc --noEmit --project tsconfig.json",
     "format": "prettier --write app _config.ts",
     "deps": "npm update",
@@ -40,11 +40,12 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "c8": "^12.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "http-server": "^14.1.1",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=26.15.1 <27.0.0",
