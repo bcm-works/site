@@ -33,7 +33,7 @@
     "@lumeland/ssx": "^0.1.16",
     "chalk": "^6.0.1",
     "date-fns": "^4.4.0",
-    "dotenv": "^17.4.2",
+    "dotenv": "^18.0.10",
     "highlight.js": "^11.13.0",
     "lightningcss-cli": "1.33.0",
     "wrangler": "^4.175.0"
