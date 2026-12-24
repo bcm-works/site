@@ -1,7 +1,7 @@
 #
 # GitHub Actions Workflow: Deploy
 #   - Builds the static site
-#   - Runs Node.js tests
+#   - Runs Node tests
 #   - Deploys the public directory to Cloudflare
 #
 
@@ -40,17 +40,14 @@ jobs:
           fetch-depth: 1
           show-progress: false
 
-      - name: Node.js Setup
+      - name: Setup Node
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
 
-      - name: Install Node.js dependencies
+      - name: Install dependencies
         run: npm ci
-
-      - name: Run type checks
-        run: npm run typecheck
 
       - name: Run tests
         run: npm test

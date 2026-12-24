@@ -15,14 +15,14 @@
 ### TypeScript files - `*.ts` and `*.tsx`
 
 - Check TypeScript changes using `npm run check`, which includes type checking and formatting validation.
-- Use Node.js built-ins where practical and add third-party dependencies to `package.json`.
+- Use Node built-ins where practical and add third-party dependencies to `package.json`.
 
 ## Technical Reference
 
 Fetch information from the following websites to clarify suggested changes:
 
 - Lume documentation: https://lume.land/docs/
-- Node.js documentation: https://nodejs.org/docs/latest/api/
+- Node documentation: https://nodejs.org/docs/latest/api/
 - Node packages (NPM): https://www.npmjs.com/
 - Vue documentation: https://vuejs.org/api/
 - GitHub public code: https://raw.githubusercontent.com/
