@@ -35,9 +35,6 @@ updates:
       deps-node:
         patterns:
           - "*"
-    commit-message:
-      prefix: "deps"
-      include: "scope"
     pull-request-branch-name:
       separator: "-"
       prefix: "deps-node-"
