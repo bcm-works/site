@@ -1,0 +1,53 @@
+#
+# GitHub Actions Workflow: Test
+#   - Builds the static site
+#   - Runs Node tests
+#
+
+name: Test
+run-name: Test ${{ github.run_number }}
+
+on:
+  # Trigger in PRs which target the 'main' branch
+  pull_request:
+    branches:
+      - main
+  # Manual trigger via GitHub Repo > Actions > Deploy > Run workflow
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        env:
+          SITE_ENV: test
+          SITE_AUTHOR: Jane Doe
+          SITE_URL: http://localhost
+          SITE_LANG: en-GB
+          SITE_FEED_TITLE: "Posts by Jane Doe"
+          SITE_FEED_DESC: "Jane writes about technology and the climate."
+          SITE_FEED_DEFAULT_TITLE: "Post by Jane Doe"
+        run: npm run build
+
+      - name: Run tests
+        run: npm test

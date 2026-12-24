@@ -9,10 +9,20 @@ name: Deploy
 run-name: Deploy ${{ github.run_number }} from ${{ github.actor }} on ${{ github.ref_name }}
 
 on:
-  # Trigger when a new commit is pushed to the 'main' branch.
+  # Trigger when a new commit is pushed to the 'main' branch which changes certain files
   push:
     branches:
       - main
+    paths:
+      - "app/**"
+      - "content/**"
+      - ".github/workflows/deploy.yml"
+      - "_config.ts"
+      - ".npmrc"
+      - ".nvmrc"
+      - "package.json"
+      - "package-lock.json"
+      - "wrangler.json"
   # Manual trigger via GitHub Repo > Actions > Deploy > Run workflow
   workflow_dispatch:
 
@@ -24,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloudflare-pages
+  group: deploy
   cancel-in-progress: true
 
 jobs:
@@ -35,10 +45,6 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
-        with:
-          ref: main
-          fetch-depth: 1
-          show-progress: false
 
       - name: Setup Node
         uses: actions/setup-node@v7
