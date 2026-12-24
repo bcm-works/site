@@ -1,22 +1,26 @@
-$RECYCLE.BIN/
-.DS_Store
+# Dependencies
+
 node_modules
 **/node_modules
-cache
-temp
-**/temp
+
+# Generated and temp dirs
 
 build/
 public/
 dist/
 _site/
+cache
+temp
+**/temp
+
+# Env var config
 
 .env
 .env.*
 *.env
 !.env.sample
 
-# Logs and Tests
+# Logs and tests
 
 *.log
 .logs/*
@@ -25,8 +29,7 @@ coverage/
 coverage.*
 tmp/
 
-# AI tools
+# OS specific files
 
-.antigravitycli
-.claude
-.delta
+$RECYCLE.BIN/
+.DS_Store

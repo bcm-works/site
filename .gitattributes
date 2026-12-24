@@ -10,6 +10,8 @@
 content/** linguist-documentation
 docs/** linguist-documentation
 
+package-lock.json linguist-generated
+
 *.js linguist-language=javascript
 *.ts linguist-language=typescript
 *.tsx linguist-language=typescript
