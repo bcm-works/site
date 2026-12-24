@@ -1,5 +1,3 @@
-// deno-coverage-ignore-file
-
 import { execSync, StdioOptions } from "node:child_process";
 
 // Run a system command, default to hiding the output
@@ -15,7 +13,7 @@ export function cmd(command: string, mode: StdioOptions = "ignore"): string {
 
     return JSON.stringify(result);
   } catch (error: unknown) {
-    return JSON.stringify({ result: error, status: "error" });
+    throw error;
   }
 }
 

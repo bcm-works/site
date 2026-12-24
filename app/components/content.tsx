@@ -1,5 +1,8 @@
+/** @jsx jsx */
+/** @jsxFrag Fragment */
+import { jsx, Fragment } from "@lumeland/ssx/jsx-runtime";
 import { format } from "date-fns";
-import type { PostData, SitePageData as SitePageDataBase } from "$app/types.ts";
+import type { PostData, SitePageData as SitePageDataBase } from "#app/types.ts";
 
 export function PostList({ data }: { data: Lume.Data & SitePageDataBase }) {
   const page = data as Lume.Data & { search: { pages: (...args: string[]) => unknown[] }; SITE_BUILD_ID?: string };

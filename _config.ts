@@ -1,20 +1,20 @@
 // Lume Configuration - https://lume.land/docs/configuration/config-file/
 
-import { Env as bcmEnv } from "$tools/env.ts";
-import lume from "lume";
-import date from "lume/plugin-date";
-import feed from "lume/plugin-feed";
-import redirects from "lume/plugin-redirects";
-import sitemap from "lume/plugin-sitemap";
-import readingInfo from "lume/plugin-reading-info";
-import codeHighlight from "lume/plugin-code-highlight";
-import jsx from "lume/plugin-jsx";
-import langJavaScript from "highlight/lib/languages/javascript";
-import langBash from "highlight/lib/languages/bash";
-import langPhp from "highlight/lib/languages/php";
-import langTypeScript from "highlight/lib/languages/typescript";
+import { Env as bcmEnv } from "#tools/env.ts";
+import lume from "@lumeland/lume";
+import date from "@lumeland/plugin-date";
+import feed from "@lumeland/plugin-feed";
+import redirects from "@lumeland/plugin-redirects";
+import sitemap from "@lumeland/plugin-sitemap";
+import readingInfo from "@lumeland/plugin-reading-info";
+import codeHighlight from "@lumeland/plugin-code-highlight";
+import jsx from "@lumeland/plugin-jsx";
+import langJavaScript from "highlight.js/lib/languages/javascript";
+import langBash from "highlight.js/lib/languages/bash";
+import langPhp from "highlight.js/lib/languages/php";
+import langTypeScript from "highlight.js/lib/languages/typescript";
 import { format as dateInFormat } from "date-fns";
-import { postDescription } from "$tools/post-descr.ts";
+import { postDescription } from "#tools/post-descr.ts";
 
 // Load environment variables
 

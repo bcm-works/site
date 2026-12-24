@@ -1,3 +1,6 @@
+/** @jsx jsx */
+/** @jsxFrag Fragment */
+import { jsx, Fragment } from "@lumeland/ssx/jsx-runtime";
 interface StatsProps {
   // Cloudflare Web Analytics - Domain token
   token?: string | undefined;

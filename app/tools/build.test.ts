@@ -1,153 +1,24 @@
-import { assertEquals, assertNotEquals } from "@std/assert";
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { test } from "node:test";
 
-Deno.test("BUILD", async (test) => {
-  await test.step({
-    name: "check 'public/index.html'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/index.html"
-        );
+const generatedFiles = [
+  "public/index.html",
+  "public/sitemap.xml",
+  "public/css/bcm.min.css",
+  "public/posts.json",
+  "public/posts.rss",
+  "public/images/brendan/profile/brendan_750.png",
+  "public/images/brendan/profile/brendan_150.webp",
+  "public/resume.pdf",
+  "public/robots.txt"
+];
 
-        assertNotEquals(fileContent, "");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
+test("BUILD generates required files", async () => {
+  for (const file of generatedFiles) {
+    const content = await readFile(file);
+    assert.ok(content.length > 0, `${file} should not be empty`);
+  }
 
-  await test.step({
-    name: "check 'public/sitemap.xml'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/sitemap.xml"
-        );
-
-        assertNotEquals(fileContent, "");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
-
-  await test.step({
-    name: "check 'public/css/bcm.min.css'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/css/bcm.min.css"
-        );
-
-        assertNotEquals(fileContent, "");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
-
-  await test.step({
-    name: "check 'public/posts.json'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/posts.json"
-        );
-
-        assertNotEquals(fileContent, "");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
-
-  await test.step({
-    name: "check 'public/posts.rss'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/posts.rss"
-        );
-
-        assertNotEquals(fileContent, "");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
-
-  await test.step({
-    name: "check 'public/images/brendan/profile/brendan_750.png'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/images/brendan/profile/brendan_750.png"
-        );
-
-        assertNotEquals(fileContent, "");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
-
-  await test.step({
-    name: "check 'public/images/brendan/profile/brendan_150.webp'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/images/brendan/profile/brendan_150.webp"
-        );
-
-        assertNotEquals(fileContent, "");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
-
-  await test.step({
-    name: "check 'public/resume.pdf'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/resume.pdf"
-        );
-
-        assertNotEquals(fileContent, "");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
-
-  await test.step({
-    name: "check 'public/health'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/health"
-        );
-
-        assertEquals(fileContent, "OK");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
-
-  await test.step({
-    name: "check 'public/robots.txt'",
-    fn: async () => {
-      try {
-        const fileContent: string = await Deno.readTextFile(
-          "public/robots.txt"
-        );
-
-        assertNotEquals(fileContent, "");
-      } catch (_) {
-        assertEquals("File not found", "");
-      }
-    }
-  });
+  assert.equal(await readFile("public/health", "utf8"), "OK");
 });

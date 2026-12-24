@@ -1,6 +1,6 @@
-import { cmd, cmdShow } from "$tools/cmd.ts";
-import { logInfo, logSuccess, logWarn } from "$tools/log.ts";
-import { Env } from "$tools/env.ts";
+import { cmd, cmdShow } from "#tools/cmd.ts";
+import { logInfo, logSuccess, logWarn } from "#tools/log.ts";
+import { Env } from "#tools/env.ts";
 
 const env = new Env();
 
@@ -19,8 +19,6 @@ cmd(`mkdir -p "${buildDir}/_includes/pages"`);
 cmd(`mkdir -p "${buildDir}/_includes/components"`);
 cmd(`cp -r "app/pages/." "${buildDir}/_includes/pages"`);
 cmd(`cp -r "app/components/." "${buildDir}/_includes/components"`);
-cmd(`mkdir -p "${buildDir}/components"`);
-cmd(`cp -r "app/components/." "${buildDir}/components"`);
 
 cmd(`rm -rf "${publicDir}"`);
 cmd(`mkdir -p "${publicDir}"`);
@@ -28,7 +26,7 @@ cmd(`mkdir -p "${publicDir}/css"`);
 
 logInfo("Running the post meta script");
 
-cmdShow("deno run build-post-meta");
+cmdShow("npm run build-post-meta");
 
 logInfo("Copying over page content files to build directory");
 
@@ -38,12 +36,10 @@ cmd(`cp -r content/tags "${buildDir}/tags"`);
 
 logInfo("Building the front-end using Lume");
 
-cmdShow(`TZ="${timezone}" LUME_LOGS=error \
-  deno run --allow-all lume build -- \
-    --config=app/lume.config.ts \
-    --src=${buildDir} \
-    --dest=${publicDir} \
-    --location=${url}`);
+cmdShow(`TZ="${timezone}" ./node_modules/.bin/lume build \
+    --src ${buildDir} \
+    --dest ${publicDir} \
+    --location ${url}`);
 
 logInfo("Combining, optimising and minifying CSS");
 
@@ -59,7 +55,7 @@ cmd(`cat "${cssDir}/reset.css" \
   > "${buildDir}/bcm.css"`);
 
 cmdShow(
-  `deno run --allow-all lightningcss \
+  `lightningcss \
     --minify \
     --bundle \
     --targets ">= 0.25%" \
@@ -77,8 +73,8 @@ cmd(`cp "app/manifest.json" "${publicDir}/manifest.json"`);
 cmd(`cp "content/health.txt" "${publicDir}/health"`);
 cmd(`cp "content/robots.txt" "${publicDir}/robots.txt"`);
 
-// logWarn("Deleting the build directory");
+logWarn("Deleting the build directory");
 
-// cmd(`rm -rf "${buildDir}"`);
+cmd(`rm -rf "${buildDir}"`);
 
 logSuccess("Build complete");

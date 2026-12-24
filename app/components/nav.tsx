@@ -1,4 +1,7 @@
-import type { SitePageData as SitePageDataBase } from "$app/types.ts";
+/** @jsx jsx */
+/** @jsxFrag Fragment */
+import { jsx, Fragment } from "@lumeland/ssx/jsx-runtime";
+import type { SitePageData as SitePageDataBase } from "#app/types.ts";
 
 export function Nav({ data }: { data: Lume.Data & SitePageDataBase }) {
   const buildId: string = data.SITE_BUILD_ID ?? "";

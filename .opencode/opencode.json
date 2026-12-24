@@ -17,29 +17,22 @@
   "share": "disabled",
   "compaction": {
     "auto": true,
-    "buffer": 10000
-  },
-  "formatter": {
-    "gofmt": {
-      "disabled": true
+    "keep": {
+      "tokens": 15000,
     },
+    "buffer": "15%",
+  },
+  "plugins": [
+    "-opencode.provider.vllm"
+  ],
+  "formatter": {
     "prettier": {
       "disabled": true
     },
-    "go-fmt": {
+    "node-typecheck": {
       "command": [
-        "go",
-        "fmt",
-        "$FILE"
-      ],
-      "extensions": [
-        ".go"
-      ]
-    },
-    "deno-check": {
-      "command": [
-        "deno",
-        "task",
+        "npm",
+        "run",
         "check"
       ],
       "extensions": [
@@ -343,7 +336,7 @@
     },
     {
       "action": "shell",
-      "resource": "deno task *",
+      "resource": "npm run *",
       "effect": "allow"
     },
     {

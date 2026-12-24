@@ -7,10 +7,10 @@
 .* -linguist-detectable
 .*.* -linguist-detectable
 
-deno.lock linguist-generated
-**/deno.lock linguist-generated
 content/** linguist-documentation
 docs/** linguist-documentation
+
+package-lock.json linguist-generated
 
 *.js linguist-language=javascript
 *.ts linguist-language=typescript
