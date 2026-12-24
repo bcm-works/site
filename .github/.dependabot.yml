@@ -7,6 +7,16 @@ updates:
     open-pull-requests-limit: 5
     cooldown:
       default-days: 3
+    assignees:
+      - "bcm-works"
+    labels:
+      - "ai-generated"
+      - "deps"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    pull-request-branch-name:
+      separator: "-"
     versioning-strategy: increase
     groups:
       sec-patches:
