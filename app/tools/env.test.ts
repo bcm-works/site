@@ -25,7 +25,7 @@ async function withEnv(vars: Record<string, string | undefined>, fn: () => void 
   }
 }
 
-test("Env reads environment variables and defaults", async () => {
+test("ENV reads environment variables and defaults", async () => {
   await withEnv({ TEST_VAR: "hello" }, () => {
     const env = new Env(noEnvFile);
     assert.equal(env.get("TEST_VAR"), "hello");
@@ -37,7 +37,7 @@ test("Env reads environment variables and defaults", async () => {
   });
 });
 
-test("Env handles site settings", async () => {
+test("ENV handles site settings", async () => {
   await withEnv({ SITE_ENV: "local", SITE_PORT: "4000" }, () => {
     const env = new Env(noEnvFile);
     assert.equal(env.isLocal(), true);
@@ -51,7 +51,7 @@ test("Env handles site settings", async () => {
   });
 });
 
-test("Env loads values from a file", async () => {
+test("ENV loads values from a file", async () => {
   const directory = await mkdtemp(join(tmpdir(), "env-test-"));
   const envFile = join(directory, ".env");
   try {
@@ -65,7 +65,7 @@ test("Env loads values from a file", async () => {
   }
 });
 
-test("Env uses its documented directory defaults", async () => {
+test("ENV uses its documented directory defaults", async () => {
   await withEnv({ SITE_BUILD_DIR: undefined, SITE_PUBLIC_DIR: undefined }, () => {
     const env = new Env(noEnvFile);
     assert.equal(env.getBuildDir(), "build");

@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 
-test("POST META adds descriptions to post files", async () => {
+test("POSTMETA adds descriptions to post files", async () => {
   const directory = await mkdtemp(join(tmpdir(), "post-meta-test-"));
   const postsDirectory = join(directory, "content/posts");
   const scriptPath = fileURLToPath(new URL("./post-meta.ts", import.meta.url));
@@ -31,15 +31,19 @@ test("POST META adds descriptions to post files", async () => {
     });
 
     assert.equal(output, 0);
+
     assert.equal(
       await readFile(join(postsDirectory, "post.md"), "utf8"),
       '---\ndescription: "First sentence. Second sentence."\ntitle: Example\n---\nFirst sentence. Second sentence.'
     );
+
     assert.equal(
       await readFile(join(postsDirectory, "existing.md"), "utf8"),
       "---\ndescription: Existing description.\n---\nFirst sentence."
     );
+
     assert.equal(await readFile(join(postsDirectory, "index.md"), "utf8"), "---\ntitle: Index\n---\nIndex content.");
+
     assert.equal(await readFile(join(postsDirectory, "notes.txt"), "utf8"), "Not a post.");
   } finally {
     await rm(directory, { recursive: true, force: true });
