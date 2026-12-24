@@ -5,10 +5,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "setup": "tsx app/tools/setup.ts",
+    "setup": "bash app/tools/setup.sh",
     "install-clean": "rm -rf node_modules && npm install",
     "build": "tsx app/tools/build.ts",
-    "start": "tsx app/tools/start.ts",
+    "start": "bash app/tools/start.sh",
     "serve": "http-server public --port 8000 -c-1",
     "test": "c8 --check-coverage --lines 85 --functions 85 --branches 85 --statements 85 node --import=tsx --test 'app/**/*.test.ts'",
     "check": "tsc --noEmit --project tsconfig.json",

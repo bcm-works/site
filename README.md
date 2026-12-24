@@ -50,15 +50,7 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 
 First install [NVM](https://github.com/nvm-sh/nvm).
 
-Then change to the required Node and NPM versions:
-
-```bash
-nvm install-latest-npm
-nvm install
-nvm use
-```
-
-Run the initial setup script:
+Then run the setup script:
 
 ```bash
 npm run setup
