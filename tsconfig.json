@@ -15,7 +15,6 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "resolveJsonModule": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
