@@ -17,30 +17,23 @@
   "share": "disabled",
   "compaction": {
     "auto": true,
-    "buffer": 10000
-  },
-  "formatter": {
-    "gofmt": {
-      "disabled": true
+    "keep": {
+      "tokens": 15000,
     },
+    "buffer": "15%",
+  },
+  "plugins": [
+    "-opencode.provider.vllm"
+  ],
+  "formatter": {
     "prettier": {
       "disabled": true
-    },
-    "go-fmt": {
-      "command": [
-        "go",
-        "fmt",
-        "$FILE"
-      ],
-      "extensions": [
-        ".go"
-      ]
     },
     "node-typecheck": {
       "command": [
         "npm",
         "run",
-        "typecheck"
+        "check"
       ],
       "extensions": [
         ".js",
@@ -343,7 +336,7 @@
     },
     {
       "action": "shell",
-        "resource": "npm run *",
+      "resource": "npm run *",
       "effect": "allow"
     },
     {
