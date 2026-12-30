@@ -23,17 +23,17 @@
   --colour-gray-mid: #595959;
   --colour-gray-dark: #141414;
   --colour-gray-darker: #101010;
-  --colour-white: #FFFFFF;
-  --colour-highlight: #23C5B0;
-  --colour-highlight-alt: #A6E8DF;
-  --colour-highlight-orange: #FFC799;
-  --colour-highlight-purple: #1C1B31;
-  --colour-highlight-blue: #1B2C43;
+  --colour-white: #ffffff;
+  --colour-highlight: #23c5b0;
+  --colour-highlight-alt: #a6e8df;
+  --colour-highlight-orange: #ffc799;
+  --colour-highlight-purple: #1c1b31;
+  --colour-highlight-blue: #1b2c43;
   --colour-background: var(--colour-black);
   --colour-foreground: var(--colour-white);
-  --colour-secondary: #0A675B;
-  --colour-tertiary: #115F55;
-  --colour-border: #2A2A2A;
+  --colour-secondary: #0a675b;
+  --colour-tertiary: #115f55;
+  --colour-border: #2a2a2a;
   --colour-muted: var(--colour-gray);
 
   /* SCROLLBAR */

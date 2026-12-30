@@ -5,7 +5,7 @@
  */
 :root,
 :host {
-  --fa-family-brands: 'Font Awesome 7 Brands';
+  --fa-family-brands: "Font Awesome 7 Brands";
   --fa-font-brands: normal 400 1em/1 var(--fa-family-brands);
 }
 

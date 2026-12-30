@@ -10,14 +10,21 @@ export function PostList({ data }: { data: Lume.Data & SitePageDataBase }) {
 
   return (
     <ul className="posts-list">
-      {posts.filter((post) => post.url !== "/posts/").map((post) => <PostItem key={post.url} post={post} />)}
+      {posts
+        .filter((post) => post.url !== "/posts/")
+        .map((post) => (
+          <PostItem key={post.url} post={post} />
+        ))}
     </ul>
   );
 }
 
 export function PostItem({ post, includeSummary = false }: { post: PostData; includeSummary?: boolean; key?: string }) {
   // Strip out HTML and Markdown Link formatting
-  const content = (post.content ?? "").replace(/<[^>]*>/g, "").replace(/\[(.*?)\]\((.*?)\)/g, "$1").trim();
+  const content = (post.content ?? "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\[(.*?)\]\((.*?)\)/g, "$1")
+    .trim();
 
   // Limit the length of the content to 140 characters
   const summary = content.length > 140 ? `${content.slice(0, 137)}...` : content;
@@ -60,11 +67,14 @@ export function PostHeading({ title }: { title: string }) {
 export function PostTags({ tags }: { tags: string[] }) {
   return (
     <ul className="tag-list print-hidden">
-      {tags.filter((tag) => tag !== "Post").sort().map((tag) => (
-        <li key={tag}>
-          <TagLink tag={tag} />
-        </li>
-      ))}
+      {tags
+        .filter((tag) => tag !== "Post")
+        .sort()
+        .map((tag) => (
+          <li key={tag}>
+            <TagLink tag={tag} />
+          </li>
+        ))}
     </ul>
   );
 }

@@ -46,7 +46,7 @@ h1,
   font-family: var(--font-family-header);
   font-weight: 600;
   color: var(--colour-foreground);
-  font-size: 1.70rem;
+  font-size: 1.7rem;
   margin-bottom: 1rem;
   letter-spacing: -0.02rem;
   word-spacing: -0.35rem;
@@ -63,7 +63,7 @@ h3,
 .post-item-title {
   font-family: var(--font-family-header);
   color: var(--colour-foreground);
-  font-size: 1.20rem;
+  font-size: 1.2rem;
   margin-bottom: 1rem;
 }
 

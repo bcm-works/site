@@ -14,23 +14,27 @@ interface PageFrameProps {
 type SitePageData = Lume.Data & SitePageDataBase;
 
 const speculationRules = JSON.stringify({
-  prefetch: [{
-    source: "list",
-    requires: ["anonymous-client-ip-when-cross-origin"],
-    urls: ["posts/index.html", "tags/index.html"]
-  }],
-  prerender: [{
-    source: "document",
-    where: {
-      and: [
-        { href_matches: "/*" },
-        { not: { href_matches: "/*.pdf" } },
-        { not: { selector_matches: ".no-prerender" } },
-        { not: { selector_matches: "[rel~=nofollow]" } }
-      ]
+  prefetch: [
+    {
+      source: "list",
+      requires: ["anonymous-client-ip-when-cross-origin"],
+      urls: ["posts/index.html", "tags/index.html"],
     },
-    eagerness: "moderate"
-  }]
+  ],
+  prerender: [
+    {
+      source: "document",
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/*.pdf" } },
+          { not: { selector_matches: ".no-prerender" } },
+          { not: { selector_matches: "[rel~=nofollow]" } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
 });
 
 export function PageFrame({ data, children, content }: PageFrameProps) {
@@ -79,9 +83,7 @@ export function PageFrame({ data, children, content }: PageFrameProps) {
 
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
 
-        <Stats
-          token={data.SITE_CLOUDFLARE_ANALTICS_TOKEN}
-        />
+        <Stats token={data.SITE_CLOUDFLARE_ANALTICS_TOKEN} />
       </head>
       <body className={`${data.body_class ?? ""} env-${data.SITE_ENV ?? ""} build-${buildId}`}>
         <div className="layout-container">
@@ -106,7 +108,10 @@ export function PageFrame({ data, children, content }: PageFrameProps) {
             <article className="content-body">
               <div className="print-header">
                 <h1>{author}</h1>
-                <p>{siteUrl}{data.url}</p>
+                <p>
+                  {siteUrl}
+                  {data.url}
+                </p>
               </div>
               <div className="content-container">{content ?? children ?? ""}</div>
             </article>
@@ -116,4 +121,3 @@ export function PageFrame({ data, children, content }: PageFrameProps) {
     </html>
   );
 }
-

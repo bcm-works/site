@@ -38,7 +38,7 @@ const site = lume({
   emptyDest: false,
   src: "./build",
   dest: "./public",
-  location: new URL(siteUrl)
+  location: new URL(siteUrl),
 });
 
 // Lume doesn't render the frontend Vue components
@@ -66,42 +66,46 @@ site.use(redirects());
 
 // --- Add styling for code blocks in page content
 
-site.use(codeHighlight({
-  languages: {
-    javascript: langJavaScript,
-    bash: langBash,
-    php: langPhp,
-    typescript: langTypeScript
-  }
-}));
+site.use(
+  codeHighlight({
+    languages: {
+      javascript: langJavaScript,
+      bash: langBash,
+      php: langPhp,
+      typescript: langTypeScript,
+    },
+  }),
+);
 
 // --- Generate RSS and JSON feeds of recent posts
 
-site.use(feed({
-  output: ["/posts.rss", "/posts.json"],
-  query: "Post",
-  sort: "date=desc",
-  limit: 100,
-  info: {
-    title: siteFeedTitle,
-    description: siteFeedDesc,
-    published: new Date(),
-    self: "/posts.json",
-    lang: siteLang,
-    generator: false,
-    authorName: siteAuthor,
-    authorUrl: siteUrl
-  },
-  items: {
-    title: "=title",
-    content: (data) => postDescription(String(data.content ?? "")),
-    image: `${siteUrl}${siteSocialShareImage}`,
-    published: "=date",
-    lang: siteLang,
-    authorName: siteAuthor,
-    authorUrl: siteUrl
-  }
-}));
+site.use(
+  feed({
+    output: ["/posts.rss", "/posts.json"],
+    query: "Post",
+    sort: "date=desc",
+    limit: 100,
+    info: {
+      title: siteFeedTitle,
+      description: siteFeedDesc,
+      published: new Date(),
+      self: "/posts.json",
+      lang: siteLang,
+      generator: false,
+      authorName: siteAuthor,
+      authorUrl: siteUrl,
+    },
+    items: {
+      title: "=title",
+      content: (data) => postDescription(String(data.content ?? "")),
+      image: `${siteUrl}${siteSocialShareImage}`,
+      published: "=date",
+      lang: siteLang,
+      authorName: siteAuthor,
+      authorUrl: siteUrl,
+    },
+  }),
+);
 
 // --- Generate sitemap.xml
 

@@ -10,7 +10,7 @@ export default async function Tag(data: Lume.Data) {
   const tag = page.url.replace("/tags/", "").replaceAll("/", "");
   const posts = page.search.pages(`tags*=${tag} type=post`, "date=desc") as PostData[];
   const items = await Promise.all(
-    posts.filter((post) => post.url !== "/posts/").map((post) => renderComponent(PostItem({ post })))
+    posts.filter((post) => post.url !== "/posts/").map((post) => renderComponent(PostItem({ post }))),
   );
   const content = `<ul class="posts-list">${items.join("")}</ul>`;
 

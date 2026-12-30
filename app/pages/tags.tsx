@@ -16,10 +16,13 @@ export default function Tags(data: Lume.Data) {
         <ul
           className="tag-list"
           dangerouslySetInnerHTML={{
-            __html: tags.map((tag) =>
-              `<li><a href="/tags/${tag}/" title="View posts tagged with ${tag}" class="link-tag">` +
-              `<span class="icon fa-fw fa-solid fa-tag" aria-hidden="true"></span>${tag}</a></li>`
-            ).join("")
+            __html: tags
+              .map(
+                (tag) =>
+                  `<li><a href="/tags/${tag}/" title="View posts tagged with ${tag}" class="link-tag">` +
+                  `<span class="icon fa-fw fa-solid fa-tag" aria-hidden="true"></span>${tag}</a></li>`,
+              )
+              .join(""),
           }}
         />
       }

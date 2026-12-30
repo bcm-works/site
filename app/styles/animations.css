@@ -13,11 +13,11 @@
 }
 
 .animation-fadein {
-  animation: fadein 1.0s ease-in-out;
+  animation: fadein 1s ease-in-out;
 }
 
 .animation-fadeout {
-  animation: fadeout 1.0s ease-in-out;
+  animation: fadeout 1s ease-in-out;
 }
 
 @keyframes fadein {

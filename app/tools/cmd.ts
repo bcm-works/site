@@ -3,13 +3,10 @@ import { execSync, StdioOptions } from "node:child_process";
 // Run a system command, default to hiding the output
 export function cmd(command: string, mode: StdioOptions = "ignore"): string {
   try {
-    const result = execSync(
-      command,
-      {
-        encoding: "utf-8",
-        stdio: mode
-      }
-    );
+    const result = execSync(command, {
+      encoding: "utf-8",
+      stdio: mode,
+    });
 
     return JSON.stringify(result);
   } catch (error: unknown) {
@@ -34,13 +31,10 @@ export function cmdExists(command: string): boolean {
   try {
     const where = process.platform === "win32" ? `where ${command}` : `command -v ${command}`;
 
-    execSync(
-      where,
-      {
-        encoding: "utf-8",
-        stdio: "ignore"
-      }
-    );
+    execSync(where, {
+      encoding: "utf-8",
+      stdio: "ignore",
+    });
 
     return true;
   } catch (_error) {
