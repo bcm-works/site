@@ -31,12 +31,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
+        uses: pnpm/setup@v3
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install
 
       - name: Build site
         env:
@@ -47,7 +45,7 @@ jobs:
           SITE_FEED_TITLE: "Posts by Jane Doe"
           SITE_FEED_DESC: "Jane writes about technology and the climate."
           SITE_FEED_DEFAULT_TITLE: "Post by Jane Doe"
-        run: npm run build
+        run: pnpm run build
 
       - name: Run tests
-        run: npm test
+        run: pnpm run test

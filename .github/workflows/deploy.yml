@@ -47,12 +47,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
+        uses: pnpm/setup@v3
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install
 
       - name: Build site
         env:
@@ -64,10 +62,10 @@ jobs:
           SITE_FEED_DESC: ${{ secrets.SITE_FEED_DESC }}
           SITE_FEED_DEFAULT_TITLE: ${{ secrets.SITE_FEED_DEFAULT_TITLE }}
           CLOUDFLARE_ANALTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALTICS_TOKEN }}
-        run: npm run build
+        run: pnpm run build
 
       - name: Run tests
-        run: npm test
+        run: pnpm run test
 
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v4

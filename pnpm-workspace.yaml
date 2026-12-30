@@ -1,0 +1,9 @@
+nodeVersion: 26.15.1
+engineStrict: true
+loglevel: warn
+lockfile: true
+minimumReleaseAge: 10080
+allowBuilds:
+  esbuild: true
+  lightningcss-cli: true
+  workerd: true

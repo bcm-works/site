@@ -20,7 +20,6 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 - [docs/DESIGN.md](docs/DESIGN.md) - Frontend website design and CSS theming rules.
 - [docs/INFRA.md](docs/INFRA.md) - Cloudflare infrastructure setup and deployment.
 - [.editorconfig](.editorconfig) - Sets code style rules for supported editors via [EditorConfig](https://editorconfig.org).
-- [.nvmrc](.nvmrc) - Defines the required Node version for [NVM](https://github.com/nvm-sh/nvm).
 - [package.json](package.json) - Project dependencies and scripts.
 - [tsconfig.json](tsconfig.json) - [TypeScript](https://www.typescriptlang.org/) configuration.
 - [wrangler.json](wrangler.json) - [Cloudflare CLI](https://developers.cloudflare.com/workers/wrangler/) configuration.
@@ -37,31 +36,30 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 - [Icons by Font Awesome](https://fontawesome.com/) - Used for icons on various pages and layouts.
 - [Emblem](https://flathub.org/apps/details/org.gnome.design.Emblem) - Used to create the site logo and favicon images.
 
-## Required Tools
+## Initial Setup
 
-- [NVM](https://github.com/nvm-sh/nvm) - Node Version Manager.
+### Tools
 
-## Optional Tools
+- Required: Install [PNPM](https://pnpm.io/installation)
+- Optional: [GitHub CLI](https://cli.github.com/) - Consider installing via my [GitHub setup script](https://github.com/bcm-works/dotfiles/blob/main/dev/git/github.sh).
+- Optional: AI dev tools from my [Dotfiles AI directory](https://github.com/bcm-works/dotfiles/tree/main/ai).
 
-- [GitHub CLI](https://cli.github.com/) - Consider installing via my [GitHub setup script](https://github.com/bcm-works/dotfiles/blob/main/dev/git/github.sh).
-- AI tools - Consider installing via my [Dotfiles AI directory](https://github.com/bcm-works/dotfiles/tree/main/ai).
+### Project
 
-## Commands
-
-First install [NVM](https://github.com/nvm-sh/nvm).
+First install the **Required Tools** from the section above.
 
 Then run the setup script:
 
 ```bash
-npm run setup
+pnpm run setup
 ```
 
-Then the other scripts are ready to use.
+## Commands
 
 To list all of the available scripts:
 
 ```bash
-npm run
+pnpm run
 ```
 
 ## Infrastructure and Deployment

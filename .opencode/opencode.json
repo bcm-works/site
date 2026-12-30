@@ -31,7 +31,7 @@
     },
     "node-typecheck": {
       "command": [
-        "npm",
+        "pnpm",
         "run",
         "check"
       ],

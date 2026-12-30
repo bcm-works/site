@@ -24,6 +24,7 @@ Fetch information from the following websites to clarify suggested changes:
 - Lume documentation: https://lume.land/docs/
 - Node documentation: https://nodejs.org/docs/latest/api/
 - Node packages (NPM): https://www.npmjs.com/
+- PNPM CLI documentation: https://pnpm.io/pnpm-cli
 - Vue documentation: https://vuejs.org/api/
 - GitHub public code: https://raw.githubusercontent.com/
 - GitHub documentation: https://docs.github.com/

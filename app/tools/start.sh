@@ -6,9 +6,9 @@ bash "${DIR}/setup.sh"
 
 echo 'Building the site'
 
-npm run build >/dev/null 2>&1
+pnpm run build >/dev/null 2>&1
 
 echo 'Starting the local web server'
 
-exec npm run serve
+exec pnpm run serve
 
