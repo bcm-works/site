@@ -26,7 +26,8 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 
 ## Tech Stack
 
-- [Cloudflare Workers](https://developers.cloudflare.com/workers/) - Infrastructure host.
+- [Cloudflare Containers](https://developers.cloudflare.com/containers/) and [Cloudflare Workers](https://developers.cloudflare.com/workers/) - Infrastructure host.
+- [Docker](https://www.docker.com/) and [Docker Hub](https://hub.docker.com/) - Container image build and registry.
 - [Cloudflare Web Analytics](https://www.cloudflare.com/en-au/web-analytics/) - Website visitor statistics.
 - [GitHub Actions](https://github.com/features/actions) - Deployment workflow.
 - [Node](https://nodejs.org/) and [TypeScript](https://www.typescriptlang.org/) - Build tooling, frontend, and unit tests.

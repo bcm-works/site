@@ -1,42 +1,41 @@
 # Infrastructure and Deployment
 
-The site is deployed as a [Cloudflare Worker](https://developers.cloudflare.com/workers/) by [GitHub Actions](https://github.com/features/actions) via [deploy.yml](.github/workflows/deploy.yml).
+The site is built into a static `public/` directory, packaged into a Docker
+image, and served by a Cloudflare Container. GitHub Actions builds and
+publishes the image to Docker Hub, mirrors it to Cloudflare's managed
+registry, and deploys a digest-pinned Cloudflare Worker.
 
 ## Cloudflare Setup
 
-1. Login to the [Cloudflare Dashboard](https://dash.cloudflare.com/)
-2. Go to `Domains > Overview`
-3. Add the website domain, disable the `Bot Preference Sync` option
-4. Complete the required DNS updates and verify the domain
+1. Login to the [Cloudflare Dashboard](https://dash.cloudflare.com/).
+2. Go to `Domains > Overview`.
+3. Add the website domain, disable the `Bot Preference Sync` option.
+4. Complete the required DNS updates and verify the domain.
+5. Copy the account ID from the Cloudflare dashboard for
+   `CLOUDFLARE_ACCOUNT_ID`.
 
-Create a new Worker project in `Workers & Pages`:
+The first deployment creates the `site` Worker, Durable Object namespace, and
+Container application using `wrangler.json`.
 
-1. Select `Upload your static files`
-2. Upload the built `public` directory
-3. Set `Worker name` to a suitable short and descriptive value
-4. Set `Advanced settings > Not found handling` to `single-page-application`
-5. In the `Workers & Pages` list, copy the `Account ID` from right sidebar, use this for the `CLOUDFLARE_ACCOUNT_ID` variable below
+Create a new API token for deployment:
 
-Create a new API token to use for deployment:
+1. Go to `Profile > API Tokens`.
+2. Create a token scoped to the relevant account.
+3. Grant it permission to deploy Workers and manage Containers.
+4. Copy it to the `CLOUDFLARE_API_TOKEN` environment secret.
 
-1. Go to the Cloudflare tokens page at `Profile > API Tokens`
-2. Create a new token:
-  - Account policy: `(only the relevant account)`
-  - Permissions: search for `Cloudflare Workers`, tick `Edit` for each of those
-3. Copy the token value, use this for the `CLOUDFLARE_API_TOKEN` variable below
+Assign the website domain to the Worker:
 
-Assign the website domain to the Pages Project:
+1. Open the Worker and select `Custom domains`.
+2. Add the domain and complete Cloudflare's domain verification.
+3. Wait for the certificate and DNS changes to become active.
+4. Verify that the HTTPS version loads without errors.
 
-1. Go to the Workers project, click `Custom domains`
-2. Add the domain and complete Cloudflare's domain verification
-3. Wait for the certificate and DNS changes to become active
-4. Verify that the HTTPS version of the domain loads without errors in a web browser
-
-## GitHub Repo Setup
+## GitHub Repository Setup
 
 Open `Settings > Environments` and create an environment named `ci-build`.
 
-Add the following Environment Secrets:
+Add these environment secrets:
 
 - `SITE_AUTHOR`
 - `SITE_URL`
@@ -47,4 +46,26 @@ Add the following Environment Secrets:
 - `CLOUDFLARE_ANALTICS_TOKEN` - Cloudflare Web Analytics domain token
 - `CLOUDFLARE_ACCOUNT_ID`
 - `CLOUDFLARE_API_TOKEN`
+- `DOCKERHUB_USERNAME`
+- `DOCKERHUB_TOKEN`
 
+Add this repository variable:
+
+- `DOCKERHUB_IMAGE` - Docker Hub image name, for example `account/site`
+
+The Docker Hub repository should be public. Cloudflare pulls the mirrored
+image from its managed registry, so Docker Hub credentials are only used by
+GitHub Actions.
+
+## Deployment Flow
+
+1. GitHub Actions builds `public/` with `pnpm run build`.
+2. Tests and TypeScript checks run.
+3. The image is built for `linux/amd64` and pushed to Docker Hub.
+4. The same image is pushed to Cloudflare's managed registry.
+5. The Cloudflare image digest is inserted into a temporary Wrangler config.
+6. Wrangler deploys the Worker and Container using that immutable digest.
+
+Do not replace the digest with a mutable tag in production. A running
+Container continues to use the image from its startup configuration, while
+new instances use the newly deployed digest.

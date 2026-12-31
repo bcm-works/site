@@ -28,6 +28,7 @@ temp
 coverage/
 coverage.*
 tmp/
+wrangler.deploy.json
 
 # OS specific files
 
