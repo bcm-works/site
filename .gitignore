@@ -12,6 +12,8 @@ _site/
 cache
 temp
 **/temp
+.wrangler/
+wrangler.deploy.json
 
 # Env var config
 
@@ -28,7 +30,6 @@ temp
 coverage/
 coverage.*
 tmp/
-wrangler.deploy.json
 
 # OS specific files
 
