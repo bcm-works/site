@@ -26,9 +26,6 @@
     "-opencode.provider.vllm"
   ],
   "formatter": {
-    "prettier": {
-      "disabled": true
-    },
     "node-typecheck": {
       "command": [
         "pnpm",
