@@ -26,9 +26,6 @@
     "-opencode.provider.vllm"
   ],
   "formatter": {
-    "prettier": {
-      "disabled": true
-    },
     "node-typecheck": {
       "command": [
         "pnpm",
@@ -336,7 +333,7 @@
     },
     {
       "action": "shell",
-      "resource": "npm run *",
+      "resource": "pnpm run *",
       "effect": "allow"
     },
     {
