@@ -336,7 +336,7 @@
     },
     {
       "action": "shell",
-      "resource": "npm run *",
+      "resource": "pnpm run *",
       "effect": "allow"
     },
     {
