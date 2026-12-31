@@ -1,10 +1,10 @@
-FROM node:26.15.1-alpine AS builder
+FROM ghcr.io/pnpm/pnpm:12 as builder
 
 WORKDIR /site
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-RUN npm install --global pnpm@12.31.0 && pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile
 
 COPY app/ ./app/
 COPY content/ ./content/
@@ -12,7 +12,7 @@ COPY _config.ts tsconfig.json ./
 
 RUN pnpm run build
 
-FROM nginx:1.30.9-alpine as server
+FROM nginx/nginx-unprivileged:1.30.9-alpine3.24-slim AS server
 
 RUN <<'EOF'
 cat > /etc/nginx/conf.d/default.conf <<'NGINX'
