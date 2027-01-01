@@ -56,6 +56,13 @@ FROM docker.io/nginx/nginx-unprivileged:1.30.9-alpine3.24-slim AS nginx
 ARG SITE_PORT=8000
 
 RUN <<'EOF'
+cat > /etc/nginx/conf.d/logging.conf <<'NGINX'
+map $status $log_errors {
+  default 0;
+  ~^[45] 1;
+}
+NGINX
+
 cat > /etc/nginx/conf.d/default.conf <<'NGINX'
 server {
   listen __SITE_PORT__;
@@ -63,6 +70,8 @@ server {
 
   root /usr/share/nginx/html;
   index index.html;
+  error_log /var/log/nginx/error.log warn;
+  access_log /var/log/nginx/access.log combined if=$log_errors;
 
   location = /health {
     add_header Cache-Control "no-store";
