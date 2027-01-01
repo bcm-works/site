@@ -2,6 +2,7 @@ ARG IMAGE_TITLE="bcm-works-site"
 ARG IMAGE_AUTHORS="Brendan Murty <brendan@bcm.works>"
 ARG IMAGE_DESCRIPTION="Website at bcm.works"
 ARG IMAGE_URL="https://github.com/bcm-works/site"
+ARG IMAGE_SOURCE="https://github.com/bcm-works/site"
 
 FROM ghcr.io/pnpm/pnpm:12 AS build
 # Build - Install dependencies and build the site
@@ -56,10 +57,11 @@ ARG IMAGE_AUTHORS
 ARG IMAGE_DESCRIPTION
 ARG IMAGE_URL
 
-LABEL org.opencontainers.image.title="${IMAGE_TITLE}" \
-      org.opencontainers.image.authors="${IMAGE_AUTHORS}" \
-      org.opencontainers.image.description="${IMAGE_DESCRIPTION}" \
-      org.opencontainers.image.url="${IMAGE_URL}"
+LABEL org.opencontainers.image.title "${IMAGE_TITLE}" \
+      org.opencontainers.image.authors "${IMAGE_AUTHORS}" \
+      org.opencontainers.image.description "${IMAGE_DESCRIPTION}" \
+      org.opencontainers.image.url "${IMAGE_URL}" \
+      org.opencontainers.image.source "${IMAGE_SOURCE}"
 
 COPY --from=nginx / /
 

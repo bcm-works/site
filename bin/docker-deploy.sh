@@ -29,6 +29,8 @@ if [[ "$CONTINUE_SETUP" != "y" ]]; then
   exit 0
 fi
 
+echo ''
+
 if [ -f ".env" ]; then
   echo 'Loading vars from env file.'
   source ".env"
@@ -36,7 +38,14 @@ else
   echo 'Loading vars from session.'
 fi
 
-gh auth refresh -s write:packages
+if gh auth status >/dev/null 2>&1; then
+  gh auth refresh --scopes repo,read:user,write:packages
+else
+  gh auth login \
+    --web --clipboard --git-protocol ssh --skip-ssh-key \
+    --scopes repo,read:user,write:packages
+fi
+
 gh auth token | docker login ghcr.io -u "$GITHUB_USERNAME" --password-stdin
 
 bash "$REPO/bin/docker-build.sh"
