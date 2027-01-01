@@ -3,7 +3,7 @@
 #   - Builds the static site
 #   - Runs Node tests
 #   - Builds and publishes the container image
-#   - Deploys the container to Cloudflare
+#   - Publishes the container to GitHub Container Registry
 #
 
 name: Deploy
@@ -15,17 +15,15 @@ on:
     branches:
       - main
     paths:
+      - ".github/workflows/deploy.yml"
       - "app/**"
       - "content/**"
-      - ".github/workflows/deploy.yml"
       - "_config.ts"
-      - ".npmrc"
-      - ".nvmrc"
       - "package.json"
       - "pnpm-lock.yaml"
-      - "wrangler.json"
       - "Dockerfile"
-      - "docker/**"
+      - "bin/**"
+      - "infra/**"
   # Manual trigger via GitHub Repo > Actions > Deploy > Run workflow
   workflow_dispatch:
 
@@ -35,6 +33,7 @@ defaults:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: deploy
@@ -64,7 +63,6 @@ jobs:
           SITE_FEED_TITLE: ${{ secrets.SITE_FEED_TITLE }}
           SITE_FEED_DESC: ${{ secrets.SITE_FEED_DESC }}
           SITE_FEED_DEFAULT_TITLE: ${{ secrets.SITE_FEED_DEFAULT_TITLE }}
-          CLOUDFLARE_ANALTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALTICS_TOKEN }}
         run: pnpm run build
 
       - name: Run tests
@@ -76,13 +74,14 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Log in to Docker Hub
+      - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and publish Docker Hub image
+      - name: Build and publish GHCR image
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -99,46 +98,11 @@ jobs:
             SITE_FEED_TITLE=${{ secrets.SITE_FEED_TITLE }}
             SITE_FEED_DESC=${{ secrets.SITE_FEED_DESC }}
             SITE_FEED_DEFAULT_TITLE=${{ secrets.SITE_FEED_DEFAULT_TITLE }}
-            CLOUDFLARE_ANALTICS_TOKEN=${{ secrets.CLOUDFLARE_ANALTICS_TOKEN }}
           tags: |
-            docker.io/${{ vars.DOCKERHUB_IMAGE }}:${{ github.sha }}
-            docker.io/${{ vars.DOCKERHUB_IMAGE }}:latest
+            ghcr.io/bcm-works/site:${{ github.sha }}
+            ghcr.io/bcm-works/site:latest
 
-      - name: Push image to Cloudflare managed registry
-        id: push-image
+      - name: Redeploy Railway service
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          DOCKERHUB_IMAGE: docker.io/${{ vars.DOCKERHUB_IMAGE }}:${{ github.sha }}
-        run: |
-          set -euo pipefail
-          docker pull "${DOCKERHUB_IMAGE}"
-          CLOUDFLARE_IMAGE="registry.cloudflare.com/${CLOUDFLARE_ACCOUNT_ID}/site:${GITHUB_SHA}"
-          docker tag "${DOCKERHUB_IMAGE}" "${CLOUDFLARE_IMAGE}"
-          pnpm exec wrangler containers push "${CLOUDFLARE_IMAGE}"
-
-          DIGEST="$(docker image inspect --format '{{join .RepoDigests "\n"}}' "${CLOUDFLARE_IMAGE}" | grep '^registry.cloudflare.com/' | sed 's/.*@sha256:/sha256:/')"
-          test -n "${DIGEST}"
-          echo "digest=${DIGEST}" >> "${GITHUB_OUTPUT}"
-
-      - name: Configure image digest
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CONTAINER_IMAGE_DIGEST: ${{ steps.push-image.outputs.digest }}
-        run: |
-          set -euo pipefail
-          sed \
-            -e "s/__ACCOUNT_ID__/${CLOUDFLARE_ACCOUNT_ID}/g" \
-            -e "s/__IMAGE_DIGEST__/${CONTAINER_IMAGE_DIGEST#sha256:}/g" \
-            wrangler.json > wrangler.deploy.json
-
-      - name: Deploy container to Cloudflare
-        uses: cloudflare/wrangler-action@v4
-        env:
-          DO_NOT_TRACK: 1
-          WRANGLER_SEND_METRICS: false
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: deploy --config wrangler.deploy.json
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: pnpm run infra-deploy

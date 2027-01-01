@@ -18,17 +18,16 @@ Note that I use this repository to learn new skills and to demonstrate my knowle
 - [docs/adrs](docs/adrs/) - Architecture decision records in [Markdown](https://daringfireball.net/projects/markdown/syntax) files.
 - [docs/AI-USE.md](docs/AI-USE.md) - Policy for use of AI Code Generation tools.
 - [docs/DESIGN.md](docs/DESIGN.md) - Frontend website design and CSS theming rules.
-- [docs/INFRA.md](docs/INFRA.md) - Cloudflare infrastructure setup and deployment.
+- [docs/INFRA.md](docs/INFRA.md) - Railway infrastructure setup and deployment.
 - [.editorconfig](.editorconfig) - Sets code style rules for supported editors via [EditorConfig](https://editorconfig.org).
 - [package.json](package.json) - Project dependencies and scripts.
 - [tsconfig.json](tsconfig.json) - [TypeScript](https://www.typescriptlang.org/) configuration.
-- [wrangler.json](wrangler.json) - [Cloudflare CLI](https://developers.cloudflare.com/workers/wrangler/) configuration.
+- [infra/.railway/railway.ts](infra/.railway/railway.ts) - Railway infrastructure configuration.
 
 ## Tech Stack
 
-- [Cloudflare Containers](https://developers.cloudflare.com/containers/) and [Cloudflare Workers](https://developers.cloudflare.com/workers/) - Infrastructure host.
-- [Docker](https://www.docker.com/) and [Docker Hub](https://hub.docker.com/) - Container image build and registry.
-- [Cloudflare Web Analytics](https://www.cloudflare.com/en-au/web-analytics/) - Website visitor statistics.
+- [Railway](https://railway.com/) - Infrastructure host.
+- [Docker](https://www.docker.com/) and [GitHub Container Registry](https://ghcr.io/) - Container image build and registry.
 - [GitHub Actions](https://github.com/features/actions) - Deployment workflow.
 - [Node](https://nodejs.org/) and [TypeScript](https://www.typescriptlang.org/) - Build tooling, frontend, and unit tests.
 - [Lume](https://lume.land/) - Builds the frontend and content into static HTML files.

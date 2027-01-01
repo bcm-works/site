@@ -26,7 +26,6 @@ if [ -f ".env" ]; then
     --name "bcm-site-local" \
     --env-file ".env" \
     --publish "${SITE_PORT:-8000}:8000" \
-    --env "CLOUDFLARE_ANALTICS_TOKEN=${CLOUDFLARE_ANALTICS_TOKEN}" \
     "bcm-site-local:latest"
 else
   echo "File not found at '.env'"
@@ -37,7 +36,6 @@ else
     -d \
     --name "bcm-site-local" \
     --publish "${SITE_PORT:-8000}:8000" \
-    --env "CLOUDFLARE_ANALTICS_TOKEN=${CLOUDFLARE_ANALTICS_TOKEN}" \
     "bcm-site-local:latest"
 fi
 

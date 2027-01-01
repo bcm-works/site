@@ -1,35 +1,15 @@
 # Infrastructure and Deployment
 
 The site is built into a static `public/` directory, packaged into a Docker
-image, and served by a Cloudflare Container. GitHub Actions builds and
-publishes the image to Docker Hub, mirrors it to Cloudflare's managed
-registry, and deploys a digest-pinned Cloudflare Worker.
+image, and served by Railway. GitHub Actions builds and publishes the image to
+GitHub Container Registry, then redeploys the Railway service.
 
-## Cloudflare Setup
+## Railway Setup
 
-1. Login to the [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. Go to `Domains > Overview`.
-3. Add the website domain, disable the `Bot Preference Sync` option.
-4. Complete the required DNS updates and verify the domain.
-5. Copy the account ID from the Cloudflare dashboard for
-   `CLOUDFLARE_ACCOUNT_ID`.
-
-The first deployment creates the `site` Worker, Durable Object namespace, and
-Container application using `wrangler.json`.
-
-Create a new API token for deployment:
-
-1. Go to `Profile > API Tokens`.
-2. Create a token scoped to the relevant account.
-3. Grant it permission to deploy Workers and manage Containers.
-4. Copy it to the `CLOUDFLARE_API_TOKEN` environment secret.
-
-Assign the website domain to the Worker:
-
-1. Open the Worker and select `Custom domains`.
-2. Add the domain and complete Cloudflare's domain verification.
-3. Wait for the certificate and DNS changes to become active.
-4. Verify that the HTTPS version loads without errors.
+1. Log in to Railway and link the project from `infra/`.
+2. Review the infrastructure with `pnpm run infra-plan`.
+3. Configure the service's registry credentials for GHCR.
+4. Configure the public domains and environment values in Railway.
 
 ## GitHub Repository Setup
 
@@ -43,29 +23,17 @@ Add these environment secrets:
 - `SITE_FEED_TITLE`
 - `SITE_FEED_DESC`
 - `SITE_FEED_DEFAULT_TITLE`
-- `CLOUDFLARE_ANALTICS_TOKEN` - Cloudflare Web Analytics domain token
-- `CLOUDFLARE_ACCOUNT_ID`
-- `CLOUDFLARE_API_TOKEN`
-- `DOCKERHUB_USERNAME`
-- `DOCKERHUB_TOKEN`
-
-Add this repository variable:
-
-- `DOCKERHUB_IMAGE` - Docker Hub image name, for example `account/site`
-
-The Docker Hub repository should be public. Cloudflare pulls the mirrored
-image from its managed registry, so Docker Hub credentials are only used by
-GitHub Actions.
+- `RAILWAY_TOKEN` - GitHub Actions secret used to redeploy the Railway service.
+- `GITHUB_TOKEN` - Automatically provided to publish the GHCR image.
 
 ## Deployment Flow
 
 1. GitHub Actions builds `public/` with `pnpm run build`.
 2. Tests and TypeScript checks run.
-3. The image is built for `linux/amd64` and pushed to Docker Hub.
-4. The same image is pushed to Cloudflare's managed registry.
-5. The Cloudflare image digest is inserted into a temporary Wrangler config.
-6. Wrangler deploys the Worker and Container using that immutable digest.
+3. The image is built for `linux/amd64` and pushed to GHCR with the commit SHA
+   and `latest` tags.
+4. GitHub Actions redeploys the Railway service.
+5. Railway pulls the image and exposes the configured domains.
 
-Do not replace the digest with a mutable tag in production. A running
-Container continues to use the image from its startup configuration, while
-new instances use the newly deployed digest.
+The commit SHA tag provides an immutable rollback target. The `latest` tag is
+used by the Railway image service for automatic updates.

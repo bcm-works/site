@@ -12,8 +12,6 @@ _site/
 cache
 temp
 **/temp
-.wrangler/
-wrangler.deploy.json
 infra/.railway/README.md
 
 # Env var config

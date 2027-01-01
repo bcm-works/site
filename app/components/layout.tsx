@@ -2,7 +2,6 @@
 /** @jsxFrag Fragment */
 import { jsx, Fragment } from "@lumeland/ssx/jsx-runtime";
 import type { SitePageData as SitePageDataBase } from "#app/types.ts";
-import { Stats } from "#app/components/stats.tsx";
 import { Nav } from "#app/components/nav.tsx";
 
 interface PageFrameProps {
@@ -82,8 +81,6 @@ export function PageFrame({ data, children, content }: PageFrameProps) {
         <link rel="apple-touch-icon" sizes="180x180" href="/images/logos/apple-touch-icon.png" />
 
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
-
-        <Stats token={data.SITE_CLOUDFLARE_ANALTICS_TOKEN} />
       </head>
       <body className={`${data.body_class ?? ""} env-${data.SITE_ENV ?? ""} build-${buildId}`}>
         <div className="layout-container">

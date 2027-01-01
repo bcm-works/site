@@ -3,13 +3,8 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "target": "es2024",
-    "lib": [
-      "es2024"
-    ],
-    "types": [
-      "node",
-      "@cloudflare/workers-types"
-    ],
+    "lib": ["es2024"],
+    "types": ["node"],
     "moduleDetection": "force",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": false,
@@ -24,17 +19,6 @@
     "jsxImportSource": "@lumeland/ssx",
     "noEmit": true
   },
-  "include": [
-    "app/**/*.ts",
-    "app/**/*.tsx",
-    "app/worker.ts",
-    "_config.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "build",
-    "public",
-    ".coverage",
-    "infra/.railway"
-  ]
+  "include": ["app/**/*.ts", "app/**/*.tsx", "_config.ts"],
+  "exclude": ["node_modules", "build", "public", ".coverage", "infra/.railway"]
 }
