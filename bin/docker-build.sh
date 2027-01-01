@@ -15,6 +15,20 @@ else
   echo 'Loading vars from session.'
 fi
 
+# Fallback to sample values when an env variable isn't set
+
+SITE_ENV="${SITE_ENV:-local}"
+SITE_TIMEZONE="${SITE_TIMEZONE:-Australia/Sydney}"
+SITE_BUILD_DIR="${SITE_BUILD_DIR:-build}"
+SITE_PUBLIC_DIR="${SITE_PUBLIC_DIR:-public}"
+SITE_FEED_TITLE="${SITE_FEED_TITLE:-Posts by Brendan Murty}"
+SITE_FEED_DESC="${SITE_FEED_DESC:-I specialise in actively leading software teams to build scalable, well-defined technical solutions.}"
+SITE_FEED_DEFAULT_TITLE="${SITE_FEED_DEFAULT_TITLE:-Post by Brendan Murty}"
+SITE_LANG="${SITE_LANG:-en-GB}"
+SITE_AUTHOR="${SITE_AUTHOR:-Brendan Murty}"
+SITE_URL="${SITE_URL:-http://127.0.0.1}"
+SITE_PORT="${SITE_PORT:-8000}"
+
 echo "Building 'bcm-site-local' Docker Image"
 
 docker build \
