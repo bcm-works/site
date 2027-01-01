@@ -1,4 +1,4 @@
-FROM ghcr.io/pnpm/pnpm:12 as builder
+FROM ghcr.io/pnpm/pnpm:12 AS build
 
 WORKDIR /site
 
@@ -13,12 +13,17 @@ COPY tsconfig.json ./
 
 RUN pnpm run build
 
-FROM nginx/nginx-unprivileged:1.30.9-alpine3.24-slim AS server
+FROM docker.io/nginx/nginx-unprivileged:1.30.9-alpine3.24-slim AS server
+
+LABEL org.opencontainers.image.title="bcm-works-site" \
+      org.opencontainers.image.authors="Brendan Murty <brendan@bcm.works>" \
+      org.opencontainers.image.description="Website at bcm.works" \
+      org.opencontainers.image.url="https://github.com/bcm-works/site"
 
 RUN <<'EOF'
 cat > /etc/nginx/conf.d/default.conf <<'NGINX'
 server {
-  listen 8080;
+  listen 8000;
   server_name _;
 
   root /usr/share/nginx/html;
@@ -36,6 +41,6 @@ server {
 NGINX
 EOF
 
-COPY --from=builder /site/public/ /usr/share/nginx/html/
+COPY --from=build /site/public/ /usr/share/nginx/html/
 
-EXPOSE 8080
+EXPOSE 8000

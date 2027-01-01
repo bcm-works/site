@@ -10,8 +10,7 @@
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
 
-
-mise run docker-stop
+bash "$REPO/bin/docker-stop.sh"
 
 # Load '.env' if it exists
 

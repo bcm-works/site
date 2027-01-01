@@ -383,6 +383,21 @@
     },
     {
       "action": "shell",
+      "resource": "pnpm run docker-build",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run docker-start",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run docker-stop",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
       "resource": "eslint *",
       "effect": "allow"
     },
@@ -409,6 +424,11 @@
     {
       "action": "shell",
       "resource": "pnpm run infra-*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run docker-deploy.sh",
       "effect": "deny"
     },
   ]

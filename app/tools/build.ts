@@ -26,7 +26,7 @@ cmd(`mkdir -p "${publicDir}/css"`);
 
 logInfo("Running the post meta script");
 
-cmdShow("npm run build-post-meta");
+cmdShow("pnpm run build-post-meta");
 
 logInfo("Copying over page content files to build directory");
 

@@ -17,14 +17,10 @@ fi
 
 echo "Building 'bcm-site-local' Docker Image"
 
-docker buildx build \
+docker build \
   --pull \
   --no-cache \
-  --progress=plain \
   --platform linux/amd64 \
-  --provenance=true \
-  --sbom=true \
-  --attest type=provenance,mode=max \
   --tag "bcm-site-local:latest" \
   --tag "bcm-site-local:commit-$(git rev-parse --short HEAD)" \
   --build-arg SITE_FEED_TITLE="$SITE_FEED_TITLE" \
