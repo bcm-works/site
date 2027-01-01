@@ -73,11 +73,6 @@ server {
   error_log /var/log/nginx/error.log warn;
   access_log /var/log/nginx/access.log combined if=$log_errors;
 
-  location = /health {
-    add_header Cache-Control "no-store";
-    try_files /health =404;
-  }
-
   location / {
     try_files $uri $uri/ =404;
   }

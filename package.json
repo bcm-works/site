@@ -24,7 +24,8 @@
     "infra-start": "cd infra && tsx index.ts",
     "infra-pull": "cd infra && railway config pull --force --variables managed",
     "infra-plan": "cd infra && railway config plan",
-    "infra-apply": "cd infra && railway config apply"
+    "infra-apply": "cd infra && railway config apply",
+    "infra-deploy": "cd infra && railway redeploy"
   },
   "imports": {
     "#tools/*.ts": "./app/tools/*.ts",

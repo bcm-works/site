@@ -19,6 +19,4 @@ test("BUILD generates required files", async () => {
     const content = await readFile(file);
     assert.ok(content.length > 0, `${file} should not be empty`);
   }
-
-  assert.equal(await readFile("public/health", "utf8"), "OK");
 });

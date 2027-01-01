@@ -34,6 +34,7 @@
     "node_modules",
     "build",
     "public",
-    ".coverage"
+    ".coverage",
+    "infra/.railway"
   ]
 }
