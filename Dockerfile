@@ -8,7 +8,8 @@ RUN pnpm install --frozen-lockfile
 
 COPY app/ ./app/
 COPY content/ ./content/
-COPY _config.ts tsconfig.json ./
+COPY _config.ts ./
+COPY tsconfig.json ./
 
 RUN pnpm run build
 
