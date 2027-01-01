@@ -18,6 +18,7 @@ fi
 echo "Building 'bcm-site-local' Docker Image"
 
 docker build \
+  --quiet \
   --pull \
   --no-cache \
   --platform linux/amd64 \

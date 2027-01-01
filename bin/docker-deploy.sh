@@ -38,6 +38,8 @@ else
   echo 'Loading vars from session.'
 fi
 
+echo 'Prompting GitHub CLI auth'
+
 if gh auth status >/dev/null 2>&1; then
   gh auth refresh --scopes repo,read:user,write:packages
 else
@@ -46,15 +48,22 @@ else
     --scopes repo,read:user,write:packages
 fi
 
+echo 'Logging in to Docker CLI using GitHub auth token'
+
 gh auth token | docker login ghcr.io -u "$GITHUB_USERNAME" --password-stdin
 
 bash "$REPO/bin/docker-build.sh"
 
+echo 'Tagging Docker Image'
+
+REMOTE_DOCKER_IMAGE="ghcr.io/$GITHUB_USERNAME/$GITHUB_REPO"
 TAG_COMMIT="commit-$(git rev-parse --short HEAD)"
 
-docker tag "bcm-site-local:latest" "ghcr.io/$GITHUB_USERNAME/$GITHUB_REPO:latest"
-docker tag "bcm-site-local:latest" "ghcr.io/$GITHUB_USERNAME/$GITHUB_REPO:$TAG_COMMIT"
+docker tag "bcm-site-local:latest" "$REMOTE_DOCKER_IMAGE:latest"
+docker tag "bcm-site-local:latest" "$REMOTE_DOCKER_IMAGE:$TAG_COMMIT"
 
-docker push "ghcr.io/$GITHUB_USERNAME/$GITHUB_REPO:latest"
-docker push "ghcr.io/$GITHUB_USERNAME/$GITHUB_REPO:$TAG_COMMIT"
+echo "Pushing Docker Image to $REMOTE_DOCKER_IMAGE"
+
+docker push "$REMOTE_DOCKER_IMAGE:latest"
+docker push "$REMOTE_DOCKER_IMAGE:$TAG_COMMIT"
 
