@@ -3,7 +3,7 @@
 node_modules
 **/node_modules
 
-# Generated and temp dirs
+# Generated, build, temp
 
 build/
 public/
@@ -35,3 +35,4 @@ tmp/
 
 $RECYCLE.BIN/
 .DS_Store
+.~*.*
