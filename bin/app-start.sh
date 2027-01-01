@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
+#
+#
+# Start a local web server
+#
+#
 
-DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$REPO"
 
-bash "${DIR}/setup.sh"
+bash "${REPO}/bin/app-setup.sh"
 
 echo 'Building the site'
 

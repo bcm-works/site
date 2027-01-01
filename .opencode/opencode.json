@@ -333,7 +333,52 @@
     },
     {
       "action": "shell",
-      "resource": "pnpm run *",
+      "resource": "pnpm run setup",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run install-clean",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run build",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run start",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run serve",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run test",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run check",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run format",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run deps",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run build-post-meta",
       "effect": "allow"
     },
     {
@@ -355,6 +400,16 @@
       "action": "shell",
       "resource": "git push *",
       "effect": "deny"
-    }
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run ai",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm run infra-*",
+      "effect": "deny"
+    },
   ]
 }

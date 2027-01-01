@@ -5,17 +5,22 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "setup": "bash app/tools/setup.sh",
+    "setup": "bash bin/app-setup.sh",
     "install-clean": "rm -rf node_modules && pnpm install",
     "build": "tsx app/tools/build.ts",
-    "start": "bash app/tools/start.sh",
+    "start": "bash bin/app-start.sh",
     "serve": "http-server public --port 8000 -c-1",
     "test": "vitest run --coverage --coverage.lines=85 --coverage.functions=85 --coverage.branches=85 --coverage.statements=85",
     "check": "tsc --noEmit --project tsconfig.json",
     "format": "prettier --write app _config.ts",
     "deps": "pnpm update",
     "build-post-meta": "tsx app/tools/post-meta.ts",
-    "ai": "bash ./.opencode/start.sh"
+    "ai": "bash ./.opencode/start.sh",
+    "infra-setup": "bash bin/infra-setup.sh",
+    "infra-start": "cd infra && tsx index.ts",
+    "infra-pull": "cd infra && railway config pull --force",
+    "infra-plan": "cd infra && railway config plan",
+    "infra-apply": "cd infra && railway config apply"
   },
   "imports": {
     "#tools/*.ts": "./app/tools/*.ts",
@@ -36,7 +41,8 @@
     "dotenv": "^18.0.10",
     "highlight.js": "^11.13.0",
     "lightningcss-cli": "1.33.0",
-    "wrangler": "^4.175.0"
+    "wrangler": "^4.175.0",
+    "railway": "^3.26.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",

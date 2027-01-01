@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+#
+#
+# Initial project setup
+#
+#
+
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$REPO"
 
 # Exit early if PNPM isn't found
 if ! command -v pnpm >/dev/null 2>&1; then
