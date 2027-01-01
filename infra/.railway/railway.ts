@@ -8,7 +8,7 @@ export default defineRailway(() => {
     replicas: { "asia-southeast1-eqsg3a": 1 },
     deploy: { limitOverride: { containers: { cpu: 8, memoryBytes: 8000000000 } }, registryCredentials: { password: "*****", username: "*****" } },
     networking: { privateNetworkEndpoint: "bcm-site" },
-    env: { CLOUDFLARE_ANALTICS_TOKEN: preserve(), GITHUB_REPO: preserve(), GITHUB_USERNAME: preserve(), PORT: preserve(), SITE_AUTHOR: preserve(), SITE_BUILD_DIR: preserve(), SITE_DESC: preserve(), SITE_ENV: preserve(), SITE_FEED_DEFAULT_TITLE: preserve(), SITE_FEED_DESC: preserve(), SITE_FEED_TITLE: preserve(), SITE_LANG: preserve(), SITE_PUBLIC_DIR: preserve(), SITE_TIMEZONE: preserve(), SITE_TITLE: preserve(), SITE_URL: preserve() },
+    env: { CLOUDFLARE_ANALTICS_TOKEN: preserve(), GITHUB_REPO: preserve(), GITHUB_USERNAME: preserve(), SITE_AUTHOR: preserve(), SITE_BUILD_DIR: preserve(), SITE_DESC: preserve(), SITE_ENV: preserve(), SITE_FEED_DEFAULT_TITLE: preserve(), SITE_FEED_DESC: preserve(), SITE_FEED_TITLE: preserve(), SITE_LANG: preserve(), SITE_PORT: preserve(), SITE_PUBLIC_DIR: preserve(), SITE_TIMEZONE: preserve(), SITE_TITLE: preserve(), SITE_URL: preserve() },
   });
 
   return project("bcm", {

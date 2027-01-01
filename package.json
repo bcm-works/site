@@ -22,7 +22,7 @@
     "docker-deploy": "bash bin/docker-deploy.sh",
     "infra-setup": "bash bin/infra-setup.sh",
     "infra-start": "cd infra && tsx index.ts",
-    "infra-pull": "cd infra && railway config pull --force",
+    "infra-pull": "cd infra && railway config pull --force --variables managed",
     "infra-plan": "cd infra && railway config plan",
     "infra-apply": "cd infra && railway config apply"
   },
