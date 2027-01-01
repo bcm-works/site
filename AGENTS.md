@@ -14,7 +14,7 @@
 
 ### TypeScript files - `*.ts` and `*.tsx`
 
-- Check TypeScript changes using `npm run check`, which includes type checking and formatting validation.
+- Check TypeScript changes using `pnpm run check`, which includes type checking and formatting validation.
 - Use Node built-ins where practical and add third-party dependencies to `package.json`.
 
 ## Technical Reference

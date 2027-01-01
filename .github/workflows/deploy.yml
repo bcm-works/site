@@ -1,9 +1,9 @@
 #
 # GitHub Actions Workflow: Deploy
 #   - Builds the static site
-#   - Runs Node tests
-#   - Builds and publishes the container image
-#   - Publishes the container to GitHub Container Registry
+#   - Runs tests
+#   - Builds the Docker Image
+#   - Pushes the Docker Image to GitHub Container Registry
 #
 
 name: Deploy
@@ -47,6 +47,10 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
+
+      - name: Get commit details
+        id: commit
+        run: echo "short_sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node
         uses: pnpm/setup@v3
@@ -99,7 +103,7 @@ jobs:
             SITE_FEED_DESC=${{ secrets.SITE_FEED_DESC }}
             SITE_FEED_DEFAULT_TITLE=${{ secrets.SITE_FEED_DEFAULT_TITLE }}
           tags: |
-            ghcr.io/bcm-works/site:${{ github.sha }}
+            ghcr.io/bcm-works/site:commit-${{ steps.commit.outputs.short_sha }}
             ghcr.io/bcm-works/site:latest
 
       - name: Redeploy Railway service
