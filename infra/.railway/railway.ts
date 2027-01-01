@@ -21,7 +21,6 @@ export default defineRailway(() => {
       SITE_LANG: preserve(),
       CLOUDFLARE_ANALTICS_TOKEN: preserve(),
       SITE_PUBLIC_DIR: preserve(),
-      SITE_REPO: preserve(),
       SITE_TIMEZONE: preserve(),
       SITE_TITLE: preserve(),
       SITE_URL: preserve(),

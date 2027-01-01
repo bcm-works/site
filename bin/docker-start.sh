@@ -19,7 +19,8 @@ if [ -f ".env" ]; then
 
   source ".env"
 
-  echo "Starting 'bcm-site-local' container"
+  echo "Starting the 'bcm-site-local' container at $SITE_URL:$SITE_PORT"
+
   docker run \
     -d \
     --name "bcm-site-local" \
@@ -30,7 +31,7 @@ if [ -f ".env" ]; then
 else
   echo "File not found at '.env'"
 
-  echo "Starting 'bcm-site-local' container"
+  echo "Starting the 'bcm-site-local' container at $SITE_URL:$SITE_PORT"
 
   docker run \
     -d \
