@@ -10,7 +10,7 @@ name: Deploy
 run-name: Deploy ${{ github.run_number }} from ${{ github.actor }} on ${{ github.ref_name }}
 
 on:
-  # Trigger when a new commit is pushed to the 'main' branch which changes certain files
+  # Auto trigger when a new commit is pushed to the 'main' branch and changes certain files
   push:
     branches:
       - main

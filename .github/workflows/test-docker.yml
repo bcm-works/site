@@ -1,0 +1,48 @@
+#
+# GitHub Actions Workflow: Test Docker
+#   - Runs Docker Build test
+#
+
+name: Test Docker
+run-name: Test DOcker ${{ github.run_number }}
+
+on:
+  # Auto trigger in PRs which target the 'main' branch and changes certain files
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/test-docker.yml"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "Dockerfile"
+  # Manual trigger via GitHub Repo > Actions > Deploy > Run workflow
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test Docker
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: pnpm/setup@v3
+
+      - name: Install dependencies
+        run: pnpm run install-ci
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Run Docker Build test
+        run: pnpm run docker-build-test
+

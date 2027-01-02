@@ -1,14 +1,14 @@
 #
-# GitHub Actions Workflow: Test
+# GitHub Actions Workflow: Test Site
 #   - Builds the static site
 #   - Runs Node tests
 #
 
-name: Test
-run-name: Test ${{ github.run_number }}
+name: Test Site
+run-name: Test Site ${{ github.run_number }}
 
 on:
-  # Trigger in PRs which target the 'main' branch
+  # Auto trigger in all PRs which target the 'main' branch
   pull_request:
     branches:
       - main
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   test:
-    name: Test
+    name: Test Site
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout Repository
