@@ -42,15 +42,17 @@ ENV SITE_ENV="${SITE_ENV}" \
 WORKDIR /site
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN pnpm install --frozen-lockfile
+
+RUN pnpm run install-ci
 
 COPY app/ ./app/
 COPY content/ ./content/
 COPY _config.ts ./
 COPY tsconfig.json ./
+
 RUN pnpm run build
 
-FROM docker.io/node:26-alpine AS server
+FROM scratch AS server
 # Node.js - Serve the static site and export Railway traces
 
 ARG SITE_PORT=8000
@@ -61,10 +63,13 @@ ENV PORT="${SITE_PORT}" \
 
 WORKDIR /site
 
-RUN npm install --global pnpm@12.31.0
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN pnpm install --prod --frozen-lockfile
+COPY --from=build /opt/pnpm/pnpm /opt/pnpm/pnpm
+COPY --from=build /lib/ /lib/
+COPY --from=build /usr/lib/ /usr/lib/
+COPY --from=build /etc/ssl/ /etc/ssl/
+COPY --from=build /site/node_modules/ /site/node_modules/
 COPY --from=build /site/public/ /site/public/
+
 ARG IMAGE_TITLE
 ARG IMAGE_AUTHORS
 ARG IMAGE_DESCRIPTION
@@ -76,6 +81,10 @@ LABEL org.opencontainers.image.title "${IMAGE_TITLE}" \
       org.opencontainers.image.url "${IMAGE_URL}" \
       org.opencontainers.image.source "${IMAGE_SOURCE}"
 
-USER node
-CMD ["sh", "-c", "exec node --experimental-loader=@opentelemetry/instrumentation/hook.mjs --import @opentelemetry/auto-instrumentations-node/register node_modules/serve/build/main.js public --listen tcp://0.0.0.0:${PORT} --no-clipboard"]
+USER 101
+
+ENTRYPOINT ["/opt/pnpm/pnpm"]
+
+CMD ["--experimental-loader=@opentelemetry/instrumentation/hook.mjs", "--import", "@opentelemetry/auto-instrumentations-node/register", "node_modules/serve/build/main.js", "public", "--listen", "tcp://0.0.0.0:8000", "--no-clipboard"]
+
 EXPOSE ${SITE_PORT}
