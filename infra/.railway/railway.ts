@@ -26,10 +26,13 @@ export default defineRailway(() => {
       registryCredentials: { password: "*****", username: "*****" },
     },
     networking: { privateNetworkEndpoint: "bcm-site" },
+    tracing: { enabled: true },
     env: {
       GITHUB_REPO: preserve(),
       GITHUB_USERNAME: preserve(),
       PORT: preserve(),
+      OTEL_LOGS_EXPORTER: "none",
+      OTEL_METRICS_EXPORTER: "none",
       SITE_AUTHOR: preserve(),
       SITE_BUILD_DIR: preserve(),
       SITE_DESC: preserve(),

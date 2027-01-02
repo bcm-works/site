@@ -7,6 +7,7 @@
   "scripts": {
     "setup": "bash bin/app-setup.sh",
     "install-clean": "rm -rf node_modules && pnpm install",
+    "install-ci": "pnpm install --frozen-lockfile",
     "build": "tsx app/tools/build.ts",
     "start": "bash bin/app-start.sh",
     "serve": "http-server public --port 8000 -c-1",
@@ -32,6 +33,8 @@
     "#app/*": "./app/*"
   },
   "dependencies": {
+    "@opentelemetry/auto-instrumentations-node": "^0.67.0",
+    "@opentelemetry/api": "^1.9.0",
     "@lumeland/lume": "^4.0.3",
     "@lumeland/plugin-code-highlight": "^1.0.0",
     "@lumeland/plugin-date": "^1.0.0",
@@ -46,7 +49,8 @@
     "dotenv": "^18.0.10",
     "highlight.js": "^11.13.0",
     "lightningcss-cli": "1.33.0",
-    "railway": "^3.26.0"
+    "railway": "^3.26.0",
+    "serve": "^14.2.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

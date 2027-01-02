@@ -17,6 +17,19 @@
 - Check TypeScript changes using `pnpm run check`, which includes type checking and formatting validation.
 - Use Node built-ins where practical and add third-party dependencies to `package.json`.
 
+## Helper commands
+
+- Install Node dependencies: pnpm run install-ci
+- Update Node dependencies: pnpm run deps
+- Build site: pnpm run build
+- Start site: pnpm run start
+- Check TypeScript files: pnpm run check
+- Format code: pnpm run format
+- Run tests: pnpm run test
+- Build Docker image: pnpm run docker-build
+- Start Docker container: pnpm run docker-start
+- Stop Docker container: pnpm run docker-stop
+
 ## Technical Reference
 
 Fetch information from the following websites to clarify suggested changes:

@@ -6,4 +6,5 @@ minimumReleaseAge: 10080
 allowBuilds:
   esbuild: true
   lightningcss-cli: true
+  protobufjs: true
   workerd: true

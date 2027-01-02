@@ -50,44 +50,21 @@ COPY _config.ts ./
 COPY tsconfig.json ./
 RUN pnpm run build
 
-FROM docker.io/nginx/nginx-unprivileged:1.30.9-alpine3.24-slim AS nginx
-# Nginx - Configure the web server
+FROM docker.io/node:26-alpine AS server
+# Node.js - Serve the static site and export Railway traces
 
 ARG SITE_PORT=8000
+ENV PORT="${SITE_PORT}" \
+    NODE_ENV="production" \
+    OTEL_METRICS_EXPORTER="none" \
+    OTEL_LOGS_EXPORTER="none"
 
-RUN <<'EOF'
-cat > /etc/nginx/conf.d/logging.conf <<'NGINX'
-map $status $log_errors {
-  default 0;
-  ~^[45] 1;
-}
-NGINX
+WORKDIR /site
 
-cat > /etc/nginx/conf.d/default.conf <<'NGINX'
-server {
-  listen __SITE_PORT__;
-  server_name _;
-
-  root /usr/share/nginx/html;
-  index index.html;
-  error_log /var/log/nginx/error.log warn;
-  access_log /var/log/nginx/access.log combined if=$log_errors;
-
-  location / {
-    try_files $uri $uri/ =404;
-  }
-}
-NGINX
-EOF
-
-RUN sed -i "s/__SITE_PORT__/${SITE_PORT}/" /etc/nginx/conf.d/default.conf
-
-COPY --from=build /site/public/ /usr/share/nginx/html/
-
-FROM scratch AS server
-# Server - Set the Docker Image annotations, and construct the final output
-
-ARG SITE_PORT=8000
+RUN npm install --global pnpm@12.31.0
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --prod --frozen-lockfile
+COPY --from=build /site/public/ /site/public/
 ARG IMAGE_TITLE
 ARG IMAGE_AUTHORS
 ARG IMAGE_DESCRIPTION
@@ -99,9 +76,6 @@ LABEL org.opencontainers.image.title "${IMAGE_TITLE}" \
       org.opencontainers.image.url "${IMAGE_URL}" \
       org.opencontainers.image.source "${IMAGE_SOURCE}"
 
-COPY --from=nginx / /
-
-USER 101
-ENTRYPOINT ["/docker-entrypoint.sh"]
-CMD ["/usr/sbin/nginx", "-g", "daemon off;"]
+USER node
+CMD ["sh", "-c", "exec node --experimental-loader=@opentelemetry/instrumentation/hook.mjs --import @opentelemetry/auto-instrumentations-node/register node_modules/serve/build/main.js public --listen tcp://0.0.0.0:${PORT} --no-clipboard"]
 EXPOSE ${SITE_PORT}
